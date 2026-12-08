@@ -1,6 +1,7 @@
 const CompressionPlugin = require("compression-webpack-plugin");
 
 module.exports = {
+  assetsDir: "pao-assets",
   productionSourceMap: false, // 在生產環境禁用 source map
 
   // 開發伺服器配置
