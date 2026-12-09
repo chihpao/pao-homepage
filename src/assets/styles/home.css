@@ -256,16 +256,27 @@ h1 {
   mask-image: linear-gradient(to right, transparent, #000 20%);
 }
 
-.scene-input {
+.scene-permission {
   position: absolute;
-  inset: 18% 7% 18% 54%;
+  inset-block-start: max(5rem, calc(env(safe-area-inset-top) + 3rem));
+  inset-inline-end: max(var(--gutter), env(safe-area-inset-right));
   z-index: 2;
-  pointer-events: none;
-  touch-action: pan-y pinch-zoom;
+  min-block-size: 44px;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--quiet-paper);
+  background: var(--ink);
+  font: 0.8125rem/1.35 var(--font-body);
+  cursor: pointer;
 }
 
-[data-motion] [data-scene="ready"] + .scene-input {
-  pointer-events: auto;
+.scene-permission:hover {
+  border-color: var(--action);
+}
+
+.home:not([data-motion]) .scene-permission {
+  display: none;
 }
 
 .scene::before {
@@ -362,9 +373,8 @@ h1 {
     mask-image: linear-gradient(to bottom, transparent, #000 12% 75%, transparent);
   }
 
-  .scene-input {
-    inset: min(9%, 7rem) 10% auto;
-    block-size: min(41svh, 30rem);
+  .scene-permission {
+    inset-block-start: max(3.5rem, calc(env(safe-area-inset-top) + 2.5rem));
   }
 
   .scene-still {
@@ -424,8 +434,8 @@ h1 {
     inset-inline-start: 46%;
   }
 
-  .scene-input {
-    inset: 9% 3% 9% 49%;
+  .scene-permission {
+    inset-block-start: max(0.625rem, env(safe-area-inset-top));
   }
 }
 
@@ -437,10 +447,6 @@ h1 {
 
   .scene {
     block-size: min(43svh, 16rem);
-  }
-
-  .scene-input {
-    block-size: min(30svh, 13rem);
   }
 }
 
@@ -468,7 +474,7 @@ h1 {
 
 @media (forced-colors: active) {
   .scene,
-  .scene-input {
+  .scene-permission {
     display: none;
   }
 

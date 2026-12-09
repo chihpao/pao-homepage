@@ -15,6 +15,12 @@ import {
 const FRAME_INTERVAL = 1000 / 30;
 const FULL_TURN = Math.PI * 2;
 
+function tiltStrength(degrees) {
+  return (
+    Math.sign(degrees) * Math.min(1, Math.max(0, Math.abs(degrees) - 4) / 24)
+  );
+}
+
 const boxPoints = [
   [-1.65, 1.18, 0.65],
   [1.33, 1.05, 0.65],
@@ -212,15 +218,15 @@ export function mountPaperBoxScene(container, onUnavailable) {
   let targetPitch = 0;
   let mouseTurn = 0;
   let followingMouse = false;
-  let drag;
+  let neutralTilt;
+  let turnRate = 0;
   const home = container.parentElement;
-  const input = document.createElement("div");
-  input.className = "scene-input";
-  input.setAttribute("aria-hidden", "true");
   const inputEvents = new AbortController();
   const options = { signal: inputEvents.signal };
+  let permissionButton;
 
   function draw(elapsed = 0) {
+    targetYaw += turnRate * elapsed;
     const smoothing = 1 - Math.exp(-elapsed * 11);
     yaw += (targetYaw - yaw) * smoothing;
     pitch += (targetPitch - pitch) * smoothing;
@@ -312,6 +318,9 @@ export function mountPaperBoxScene(container, onUnavailable) {
     if (active) {
       frame = window.requestAnimationFrame(tick);
     } else {
+      neutralTilt = undefined;
+      turnRate = 0;
+      targetPitch = 0;
       window.cancelAnimationFrame(frame);
       frame = 0;
     }
@@ -323,13 +332,14 @@ export function mountPaperBoxScene(container, onUnavailable) {
   }
 
   function followMouse(event) {
-    if (!active || drag || event.pointerType !== "mouse") return;
+    if (!active || event.pointerType !== "mouse") return;
     const { left, top, width, height } = home.getBoundingClientRect();
     const pointerYaw = ((event.clientX - left) / width - 0.5) * FULL_TURN;
     if (!followingMouse) {
       mouseTurn = Math.round((yaw - pointerYaw) / FULL_TURN) * FULL_TURN;
       followingMouse = true;
     }
+    turnRate = 0;
     targetYaw = mouseTurn + pointerYaw;
     targetPitch = ((event.clientY - top) / height - 0.5) * 0.45;
   }
@@ -339,40 +349,84 @@ export function mountPaperBoxScene(container, onUnavailable) {
     followingMouse = false;
     targetYaw = Math.round(yaw / FULL_TURN) * FULL_TURN;
     targetPitch = 0;
+    neutralTilt = undefined;
   }
 
-  function startDrag(event) {
-    if (!active || drag || event.pointerType === "mouse") return;
-    input.setPointerCapture(event.pointerId);
-    drag = {
-      id: event.pointerId,
-      x: event.clientX,
-      yaw: targetYaw,
-      travel: Math.max(160, Math.min(input.clientWidth * 0.65, 280)),
-    };
-    followingMouse = false;
-    targetPitch = 0;
+  function followTilt({ beta, gamma }) {
+    if (!active || followingMouse) return;
+    if (!Number.isFinite(beta) || !Number.isFinite(gamma)) {
+      turnRate = 0;
+      targetPitch = 0;
+      return;
+    }
+
+    // The sensor axes are fixed to the device, so rotate them with the display.
+    const angle = window.screen.orientation?.angle ?? window.orientation ?? 0;
+    const screenRadians = (angle * Math.PI) / 180;
+    const betaRadians = (beta * Math.PI) / 180;
+    const gammaRadians = (gamma * Math.PI) / 180;
+    const gravityX = Math.cos(betaRadians) * Math.sin(gammaRadians);
+    const gravityY = Math.sin(betaRadians);
+    const gravityZ = Math.cos(betaRadians) * Math.cos(gammaRadians);
+    const sideways =
+      gravityX * Math.cos(screenRadians) - gravityY * Math.sin(screenRadians);
+    const forward =
+      gravityY * Math.cos(screenRadians) + gravityX * Math.sin(screenRadians);
+    const roll =
+      (Math.asin(Math.max(-1, Math.min(1, sideways))) * 180) / Math.PI;
+    const incline = (Math.atan2(forward, gravityZ) * 180) / Math.PI;
+    if (neutralTilt?.angle !== angle) neutralTilt = { angle, roll, incline };
+    const frontBack = ((incline - neutralTilt.incline + 540) % 360) - 180;
+    turnRate = tiltStrength(roll - neutralTilt.roll) * 2.8;
+    targetPitch = tiltStrength(frontBack) * 0.42;
   }
 
-  function moveDrag(event) {
-    if (!active || event.pointerId !== drag?.id) return;
-    targetYaw = drag.yaw + ((event.clientX - drag.x) / drag.travel) * FULL_TURN;
-  }
+  function enableTilt() {
+    const orientation = window.DeviceOrientationEvent;
+    if (
+      !window.isSecureContext ||
+      !orientation ||
+      (!navigator.maxTouchPoints &&
+        !window.matchMedia("(any-pointer: coarse)").matches)
+    )
+      return;
 
-  function endDrag(event) {
-    if (event.pointerId === drag?.id) drag = undefined;
+    if (typeof orientation.requestPermission !== "function") {
+      window.addEventListener("deviceorientation", followTilt, options);
+      return;
+    }
+
+    permissionButton = document.createElement("button");
+    permissionButton.type = "button";
+    permissionButton.className = "scene-permission";
+    permissionButton.textContent = "啟用傾斜控制";
+    permissionButton.addEventListener(
+      "click",
+      async () => {
+        permissionButton.disabled = true;
+        try {
+          const permission = await orientation.requestPermission();
+          if (permission === "granted" && !disposed) {
+            window.addEventListener("deviceorientation", followTilt, options);
+          }
+        } catch {
+          // The idle animation remains available when the browser blocks sensors.
+        } finally {
+          permissionButton.remove();
+        }
+      },
+      options
+    );
+    container.after(permissionButton);
   }
 
   home.addEventListener("pointermove", followMouse, options);
   home.addEventListener("pointerleave", resetMouse, options);
-  input.addEventListener("pointerdown", startDrag, options);
-  input.addEventListener("pointermove", moveDrag, options);
-  input.addEventListener("lostpointercapture", endDrag, options);
+  enableTilt();
 
   const resizeObserver = new ResizeObserver(resize);
   canvas.addEventListener("webglcontextlost", handleContextLost);
   container.appendChild(canvas);
-  container.after(input);
   resizeObserver.observe(container);
   resize();
 
@@ -381,7 +435,7 @@ export function mountPaperBoxScene(container, onUnavailable) {
     setActive(false);
     disposed = true;
     inputEvents.abort();
-    input.remove();
+    permissionButton?.remove();
     resizeObserver.disconnect();
     canvas.removeEventListener("webglcontextlost", handleContextLost);
     for (const mesh of [body, flap, whites, pupils, mouth]) {
