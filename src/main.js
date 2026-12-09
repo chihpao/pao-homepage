@@ -3,8 +3,6 @@ import "./assets/styles/home.css";
 
 const home = document.querySelector("[data-home]");
 const sceneElement = home.querySelector("[data-scene]");
-const motionControl = home.querySelector("[data-motion-control]");
-const motionLabel = home.querySelector("[data-motion-label]");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // The host serves the other sites before its fallback to this entry.
@@ -17,10 +15,9 @@ if (window.location.pathname !== "/") {
 }
 
 let scene;
-let foldScene;
+let paperBoxScene;
 let loading = false;
 let unavailable = false;
-let paused = false;
 let inView = !("IntersectionObserver" in window);
 let pageInactive = false;
 let disposed = false;
@@ -37,16 +34,12 @@ function syncMotion() {
   const preferenceAllowsMotion = !reducedMotion.matches;
   const moving =
     preferenceAllowsMotion &&
-    !paused &&
     !disposed &&
     !pageInactive &&
     inView &&
     document.visibilityState === "visible";
 
-  motionControl.hidden = !preferenceAllowsMotion;
-  home.toggleAttribute("data-paused", paused);
   home.toggleAttribute("data-motion", moving);
-  motionLabel.textContent = paused ? "播放動態" : "暫停動態";
 
   if (scene) {
     scene.setActive(moving);
@@ -59,9 +52,9 @@ function syncMotion() {
   }
   if (unavailable || loading || cancelDeferredLoad) return;
 
-  if (foldScene) {
+  if (paperBoxScene) {
     try {
-      scene = foldScene.mountFoldScene(sceneElement, handleUnavailable);
+      scene = paperBoxScene.mountPaperBoxScene(sceneElement, handleUnavailable);
       scene.setActive(true);
     } catch {
       handleUnavailable();
@@ -74,8 +67,8 @@ function syncMotion() {
       cancelDeferredLoad = undefined;
       loading = true;
       try {
-        foldScene = await import(
-          /* webpackChunkName: "fold-scene" */ "./home/fold-scene"
+        paperBoxScene = await import(
+          /* webpackChunkName: "paper-box-scene" */ "./home/paper-box-scene"
         );
       } catch {
         handleUnavailable();
@@ -96,11 +89,6 @@ function syncMotion() {
   cancelDeferredLoad = () => window.cancelAnimationFrame(frame);
 }
 
-function toggleMotion() {
-  paused = !paused;
-  syncMotion();
-}
-
 const observer = inView
   ? undefined
   : new IntersectionObserver(([entry]) => {
@@ -112,7 +100,7 @@ function onPageHide(event) {
   pageInactive = true;
   syncMotion();
 
-  // A page in the back-forward cache resumes with the same controls and scene.
+  // A page in the back-forward cache resumes with the same scene.
   if (event.persisted) return;
 
   disposed = true;
@@ -120,7 +108,6 @@ function onPageHide(event) {
   scene?.dispose();
   document.removeEventListener("visibilitychange", syncMotion);
   reducedMotion.removeEventListener("change", syncMotion);
-  motionControl.removeEventListener("click", toggleMotion);
   window.removeEventListener("pagehide", onPageHide);
   window.removeEventListener("pageshow", onPageShow);
 }
@@ -133,7 +120,6 @@ function onPageShow() {
 observer?.observe(home);
 document.addEventListener("visibilitychange", syncMotion);
 reducedMotion.addEventListener("change", syncMotion);
-motionControl.addEventListener("click", toggleMotion);
 window.addEventListener("pagehide", onPageHide);
 window.addEventListener("pageshow", onPageShow);
 syncMotion();

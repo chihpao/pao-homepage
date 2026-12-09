@@ -5,7 +5,7 @@
 ## 之後怎麼改首頁
 
 1. 從 [首頁程式碼的 main 分支](https://github.com/chihpao/pao-linktree/tree/main) 開始。在 GitHub 上可以打開檔案、按鉛筆編輯，先存到新分支再開 Pull Request。需要同時改多個檔案或先看畫面時，可以在本機從 `main` 開分支，依下方的本機操作開預覽。
-2. 要改名字、自介、作品集按鈕的文字或連結，就改 [public/index.html](public/index.html)。要改社群或聯絡方式，就改 [src/data/socials.json](src/data/socials.json)。要改配色、字體、間距或手機版，就改 [home.css](src/assets/styles/home.css)。要改折面浮動的方式，就改 [fold-scene.js](src/home/fold-scene.js)。
+2. 要改名字、自介、作品集按鈕的文字或連結，就改 [public/index.html](public/index.html)。要改社群或聯絡方式，就改 [src/data/socials.json](src/data/socials.json)。要改配色、字體、跑馬燈速度或手機版，就改 [home.css](src/assets/styles/home.css)。要改紙盒怪的造型或動作，就改 [paper-box-scene.js](src/home/paper-box-scene.js)。
 3. 確認改動後，把 Pull Request 合併到 `main`。如果直接推送到 `main`，也會開始發布。首頁改動時，順手更新這份 README 或相關說明，讓下次找得到入口。
 
 ## 本機操作
@@ -29,7 +29,7 @@ pnpm.cmd run build
 
 - 名稱、自介、作品集連結及分享資料見 [HTML 樣板](public/index.html)。內容在建置時輸出，關閉 JavaScript 仍可閱讀及操作。
 - 社群 URL、標籤和 SVG 路徑集中在 [socials.json](src/data/socials.json)。空白 `url` 在建置時略過。六個 SVG 使用 [Pixelarticons 2.4.2](https://github.com/halfmage/pixelarticons/releases/tag/v2.4.2) 的 `users`、`camera`、`code`、`headphone`、`phone`、`mail`，部署產物附 [MIT 授權和著作權通知](public/pao-assets/pixelarticons-license.txt)。
-- 配色、字體、靜態折面與版面見 [home.css](src/assets/styles/home.css)。[入口程式](src/main.js) 控制暫停與載入，[Three.js 場景](src/home/fold-scene.js) 負責鏡頭、低頻迴圈及資源釋放。[OG 圖](public/pao-assets/og-pao.png) 是以首頁原創靜態版面輸出的 1200×630 PNG。
+- 配色、字體與版面見 [home.css](src/assets/styles/home.css)。[入口程式](src/main.js) 依頁面可見狀態延後載入 [Three.js 場景](src/home/paper-box-scene.js)。畫布載入前、WebGL 不可用或系統啟用減少動態時，顯示 [HTML 內的靜態紙盒怪](public/index.html)。[現有 OG 圖](public/pao-assets/og-pao.png) 是首版輸出的 1200×630 PNG。
 
 ## 怎麼發布與確認成功
 
@@ -41,6 +41,13 @@ pnpm.cmd run build
 目前發布方式是 GitHub 建置後直接上傳成品，Cloudflare Pages 接收檔案。工作流程見 [publish-home.yml](.github/workflows/publish-home.yml)。GitHub repo 已設定 `PAO_PAGES_API_TOKEN` 和 `PAO_CLOUDFLARE_ACCOUNT_ID`。平常改首頁沿用這兩筆 **Actions Secrets**。 [GitHub Secrets 設定](https://github.com/chihpao/pao-linktree/settings/secrets/actions)
 
 ## 2026-12-09 維護紀錄
+
+### 紙盒怪候選
+
+- 本機候選在 `design/pao-paper-box`，待預覽確認後依上文的 GitHub Actions 流程發布。首頁移除全頁的播放／暫停控制、作品集按鈕的右箭頭與場景角標。阿保和 Pao 共用字級，作品集跑馬燈等速銜接，紙盒怪循環約 9 秒。
+- Build、lint 與 5 筆既有單元測試通過。無視窗 Edge 驗證七種尺寸的首屏版面、前三次跑馬燈接縫、作品集入口與靜態降級。首屏 HTML／CSS／JS 共 6.2 KiB gzip，3D 分包 135.7 KiB gzip。390×844 軟體渲染與 4 倍 CPU 降速取樣約 30 FPS，尚未測手機實機。
+
+### 首次正式發布
 
 - 首頁改成單屏的「阿保 / Pao」，「↑↑看看我的作品集↑↑」直接開 `/portfolio`。折面與跑馬燈共用暫停控制。已測空網址略過、停用 JavaScript、減少動態、Three.js 分包延遲或失敗、WebGL 不可用、WebGL context lost、隱藏／離開視口、手動暫停、旋轉與頁面卸載。
 - 改版前已核對正式首頁與 `chihpao-home.pages.dev` 的資產一致，當時的首頁來源可重現至 `9cc1583`。已由 Cloudflare Production 與建置設定截圖確認，該 Pages 專案採 Direct Upload。

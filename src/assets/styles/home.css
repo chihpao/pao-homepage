@@ -77,44 +77,6 @@ body {
   fill: var(--action);
 }
 
-.motion-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-block-size: 44px;
-  padding: 0.25rem 0.625rem;
-  margin-inline-end: -0.625rem;
-  color: var(--quiet-paper);
-  background: transparent;
-  border: 0;
-  border-radius: 2px;
-  font: 0.8125rem/1.35 var(--font-body);
-  cursor: pointer;
-}
-
-.motion-control[hidden] {
-  display: none;
-}
-
-.motion-control:hover,
-.motion-control:focus-visible {
-  color: var(--paper);
-  background: var(--fold-dark);
-}
-
-.motion-control svg {
-  fill: currentColor;
-}
-
-.play-glyph,
-[data-paused] .pause-glyph {
-  display: none;
-}
-
-[data-paused] .play-glyph {
-  display: block;
-}
-
 .hero {
   display: grid;
   align-content: center;
@@ -126,7 +88,7 @@ body {
   min-inline-size: 0;
   max-inline-size: 100%;
   container-type: inline-size;
-  inline-size: min(100%, 37rem);
+  inline-size: min(100%, 46vw, 37rem);
 }
 
 h1 {
@@ -135,12 +97,12 @@ h1 {
   flex-wrap: wrap;
   gap: 0 clamp(0.625rem, 2vw, 1.625rem);
   margin: 0;
+  font-size: clamp(3rem, 24cqi, 9rem);
   line-height: 1;
 }
 
 .name-zh {
   font-weight: 850;
-  font-size: clamp(4.25rem, 9.5vw, 10rem);
   letter-spacing: -0.075em;
   margin-inline-end: 0.075em;
 }
@@ -152,7 +114,7 @@ h1 {
 
 .name-en {
   color: var(--paper);
-  font: italic 400 clamp(3.125rem, 6.55vw, 7rem)/0.84 var(--font-serif);
+  font: italic 400 1em/0.84 var(--font-serif);
   letter-spacing: -0.075em;
   padding-inline-end: 0.15em;
 }
@@ -168,7 +130,8 @@ h1 {
 .portfolio-link {
   display: inline-grid;
   align-items: center;
-  grid-template-columns: minmax(0, 1fr) 3.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
   inline-size: min(100%, 18.25rem);
   min-block-size: 3.625rem;
   border: 1px solid var(--action);
@@ -186,49 +149,53 @@ h1 {
   background: var(--action-hover);
 }
 
-.portfolio-link > svg {
-  justify-self: start;
-  inline-size: 2.5rem;
-  padding-inline-start: 0.75rem;
-  border-inline-start: 1px solid #9b4d34;
-  fill: currentColor;
-  shape-rendering: crispEdges;
+.marquee-label {
+  padding-inline: 0.75rem;
+  text-align: center;
 }
 
 .marquee {
+  display: none;
   overflow: hidden;
 }
 
-.marquee-track {
+.marquee-track,
+.marquee-group {
   display: flex;
   inline-size: max-content;
 }
 
+.marquee-group {
+  flex: none;
+}
+
 .marquee-copy {
-  display: inline-block;
-  padding-inline: 1.125rem 2rem;
+  flex: none;
+  padding-inline: 0 1.75rem;
   white-space: nowrap;
   letter-spacing: 0.055em;
 }
 
-.marquee-copy--repeat {
-  visibility: hidden;
+[data-motion] .marquee-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-[data-motion] .portfolio-link:not(:focus-visible) .marquee-track {
+[data-motion] .marquee {
+  display: block;
+}
+
+[data-motion] .marquee-track {
   animation: marquee 12s linear infinite;
 }
 
-[data-motion] .portfolio-link:not(:focus-visible) .marquee-copy--repeat {
-  visibility: visible;
-}
-
 @keyframes marquee {
-  12% {
-    transform: translateX(0);
-  }
-
-  100% {
+  to {
     transform: translateX(-50%);
   }
 }
@@ -302,67 +269,11 @@ h1 {
 .scene-still {
   position: absolute;
   inset: 0;
-}
-
-.scene::after {
-  content: "";
-  position: absolute;
-  inset: 20% 13% 19% 12%;
-  background:
-    linear-gradient(var(--muted-metal), var(--muted-metal)) left top / 12px 1px,
-    linear-gradient(var(--muted-metal), var(--muted-metal)) left top / 1px 12px,
-    linear-gradient(var(--muted-metal), var(--muted-metal)) right bottom / 12px 1px,
-    linear-gradient(var(--muted-metal), var(--muted-metal)) right bottom / 1px 12px;
-  background-repeat: no-repeat;
-  opacity: 0.62;
-}
-
-.paper {
-  position: absolute;
-  display: block;
-}
-
-.paper--main {
-  inset: 26% 18% 23% 16%;
-  background: var(--fold-shadow);
-  clip-path: polygon(1% 62%, 22% 27%, 44% 14%, 66% 5%, 97% 22%, 86% 39%, 95% 59%, 71% 77%, 39% 89%);
-}
-
-.paper--main i {
-  position: absolute;
-  inset: 0;
-}
-
-.paper--main i:nth-child(1) {
-  background: var(--fold-face);
-  clip-path: polygon(22% 27%, 44% 14%, 66% 5%, 55% 34%, 32% 53%);
-}
-
-.paper--main i:nth-child(2) {
-  background: var(--fold-light);
-  clip-path: polygon(66% 5%, 97% 22%, 86% 39%, 55% 34%);
-}
-
-.paper--main i:nth-child(3) {
-  background: var(--fold-mid);
-  clip-path: polygon(55% 34%, 86% 39%, 95% 59%, 71% 77%, 32% 53%);
-}
-
-.paper--main i:nth-child(4) {
-  background: var(--fold-face);
-  clip-path: polygon(1% 62%, 32% 53%, 71% 77%, 39% 89%);
-}
-
-.paper--back {
-  inset: 17% 27% 33% 20%;
-  background: var(--fold-dark);
-  clip-path: polygon(12% 64%, 45% 16%, 68% 3%, 95% 31%, 71% 65%, 47% 88%);
-}
-
-.paper--front {
-  inset: 46% 13% 19% 35%;
-  background: var(--fold-dark);
-  clip-path: polygon(5% 37%, 64% 68%, 98% 18%, 79% 81%, 49% 88%);
+  margin: auto;
+  inset-inline-start: 7%;
+  inline-size: min(57%, 38rem);
+  block-size: 57%;
+  overflow: visible;
 }
 
 .scene canvas {
@@ -373,11 +284,7 @@ h1 {
   block-size: 100%;
   opacity: 0;
   pointer-events: none;
-}
-
-[data-motion] .scene-still,
-[data-motion] .scene canvas {
-  transition: opacity 480ms ease-out;
+  image-rendering: pixelated;
 }
 
 [data-scene="ready"] .scene-still {
@@ -405,18 +312,20 @@ h1 {
     inset-block-end: max(1.25rem, env(safe-area-inset-bottom));
   }
 
+  .hero-copy {
+    inline-size: min(100%, 37rem);
+  }
+
   .hero {
     align-content: end;
     padding-block: clamp(11.5rem, 26svh, 22rem) clamp(2.125rem, 11dvh, 6.125rem);
   }
 
   .name-zh {
-    font-size: clamp(4rem, 16vw, 8rem);
-  }
+    }
 
   .name-en {
-    font-size: clamp(2.9375rem, 10.25vw, 5.25rem);
-  }
+    }
 
   .name-slash {
     font-size: clamp(1.5rem, 5vw, 2.75rem);
@@ -441,12 +350,11 @@ h1 {
     mask-image: linear-gradient(to bottom, transparent, #000 12% 75%, transparent);
   }
 
-  .scene::after {
-    inset: 12% 12% 23% 12%;
-  }
-
-  .paper--main {
-    inset: 15% 13% 21% 12%;
+  .scene-still {
+    inset-block-start: -12%;
+    inset-inline-start: 0;
+    inline-size: min(70%, 29rem);
+    block-size: 83%;
   }
 }
 
@@ -469,12 +377,10 @@ h1 {
   }
 
   .name-zh {
-    font-size: clamp(3rem, 17dvh, 6.25rem);
-  }
+    }
 
   .name-en {
-    font-size: clamp(2.25rem, 11.5dvh, 4.375rem);
-  }
+    }
 
   .intro {
     margin-block: 0.625rem 0.875rem;
@@ -489,8 +395,16 @@ h1 {
     margin-block-start: 0.875rem;
   }
 
+  h1 {
+    font-size: clamp(2.75rem, min(23cqi, 17dvh), 6.25rem);
+  }
+
+  .hero-copy {
+    inline-size: min(100%, 48vw, 37rem);
+  }
+
   .scene {
-    inset-inline-start: 41%;
+    inset-inline-start: 46%;
   }
 }
 
@@ -511,6 +425,19 @@ h1 {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  [data-motion] .marquee {
+    display: none;
+  }
+
+  [data-motion] .marquee-label {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    padding-inline: 0.75rem;
+    clip-path: none;
+    white-space: normal;
   }
 }
 

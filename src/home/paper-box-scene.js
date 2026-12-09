@@ -5,8 +5,6 @@ import {
   DoubleSide,
   Float32BufferAttribute,
   Group,
-  LineBasicMaterial,
-  LineSegments,
   Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
@@ -16,35 +14,59 @@ import {
 
 const FRAME_INTERVAL = 1000 / 30;
 
-const mainFold = [
-  [-2.14, -0.18, 0.12],
-  [-1.22, 0.78, -0.15],
-  [-0.05, 1.32, -0.44],
-  [0.86, 1.58, 0.05],
-  [2.18, 1.06, -0.6],
-  [1.56, 0.42, 0.36],
-  [1.89, -0.29, -0.06],
-  [0.84, -1.04, -0.35],
-  [-0.62, -1.37, 0.24],
-  [-0.53, -0.24, 0.9],
-  [0.24, 0.49, 1.07],
-  [-1.07, -0.59, 0.25],
+const boxPoints = [
+  [-1.65, 1.18, 0.65],
+  [1.33, 1.05, 0.65],
+  [1.54, -1.15, 0.65],
+  [-1.45, -1.34, 0.65],
+  [-1.15, 1.48, -0.68],
+  [1.61, 1.29, -0.68],
+  [1.64, -0.97, -0.68],
+  [-0.65, 1.14, 0.652],
+  [-1.6, 0.05, 0.652],
+  [-1.47, -1.03, 0.652],
+  [1.51, -0.85, 0.652],
+  [0.66, 1.41, -0.66],
+  [0.46, 1.09, 0.66],
 ];
 
-const mainFaces = [
-  [[0, 1, 9], "shadow"],
-  [[1, 2, 10], "face"],
-  [[1, 10, 9], "face"],
-  [[2, 3, 10], "mid"],
-  [[3, 4, 5], "light"],
-  [[3, 5, 10], "light"],
-  [[10, 5, 9], "face"],
-  [[9, 5, 6], "shadow"],
-  [[9, 6, 7], "mid"],
-  [[9, 7, 8], "light"],
-  [[0, 9, 11], "mid"],
-  [[11, 9, 8], "mid"],
+const boxFaces = [
+  [[0, 1, 2], "face"],
+  [[0, 2, 3], "face"],
+  [[0, 4, 5], "light"],
+  [[0, 5, 1], "light"],
+  [[1, 5, 6], "mid"],
+  [[1, 6, 2], "mid"],
+  [[0, 7, 8], "light"],
+  [[9, 10, 2], "shadow"],
+  [[9, 2, 3], "shadow"],
+  [[11, 5, 12], "edge"],
+  [[12, 5, 1], "edge"],
 ];
+
+function rectangleGeometry(rectangles, colors) {
+  const points = [];
+  const faces = [];
+  for (const [x, y, width, height, depth, shade] of rectangles) {
+    const index = points.length;
+    points.push(
+      [x, y, depth],
+      [x + width, y, depth],
+      [x + width, y + height, depth],
+      [x, y + height, depth]
+    );
+    faces.push(
+      [[index, index + 1, index + 2], shade],
+      [[index, index + 2, index + 3], shade]
+    );
+  }
+  return foldGeometry(points, faces, colors);
+}
+
+function gesture(phase, start, end) {
+  if (phase <= start || phase >= end) return 0;
+  return Math.sin((Math.PI * (phase - start)) / (end - start)) ** 2;
+}
 
 function foldGeometry(points, faces, colors) {
   const positions = [];
@@ -64,7 +86,7 @@ function foldGeometry(points, faces, colors) {
   return geometry;
 }
 
-export function mountFoldScene(container, onUnavailable) {
+export function mountPaperBoxScene(container, onUnavailable) {
   const styles = getComputedStyle(container);
   const colors = Object.fromEntries(
     ["dark", "shadow", "mid", "face", "light", "edge"].map((name) => [
@@ -72,11 +94,15 @@ export function mountFoldScene(container, onUnavailable) {
       new Color(styles.getPropertyValue("--fold-" + name).trim()),
     ])
   );
+  colors.paper = new Color(styles.getPropertyValue("--paper").trim());
+  colors.ink = new Color(styles.getPropertyValue("--deep-ink").trim());
+  colors.orange = new Color(styles.getPropertyValue("--action").trim());
+
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   const context = canvas.getContext("webgl2", {
     alpha: true,
-    antialias: true,
+    antialias: false,
     depth: true,
     powerPreference: "low-power",
   });
@@ -91,69 +117,58 @@ export function mountFoldScene(container, onUnavailable) {
     vertexColors: true,
     side: DoubleSide,
   });
-  const centerpiece = new Group();
-  const main = new Mesh(foldGeometry(mainFold, mainFaces, colors), material);
-  centerpiece.add(main);
-
-  const crease = new BufferGeometry();
-  const ridges = [2, 10, 10, 9, 10, 5, 9, 7];
-  crease.setAttribute(
-    "position",
-    new Float32BufferAttribute(
-      ridges.flatMap((index) => {
-        const [x, y, z] = mainFold[index];
-        return [x, y, z + 0.014];
-      }),
-      3
-    )
-  );
-  const creaseMaterial = new LineBasicMaterial({
-    color: colors.edge,
-    transparent: true,
-    opacity: 0.63,
-  });
-  centerpiece.add(new LineSegments(crease, creaseMaterial));
-
-  const rear = new Mesh(
+  const character = new Group();
+  const body = new Mesh(foldGeometry(boxPoints, boxFaces, colors), material);
+  const flap = new Mesh(
     foldGeometry(
       [
-        [-1.5, 0.12, -0.1],
-        [-0.35, 0.7, 0.06],
-        [0.12, 1.37, -0.5],
-        [1.4, 0.94, -0.2],
-        [0.36, 0.19, 0.18],
+        [0, -0.48, 0],
+        [0, 0.18, 0],
+        [0.73, 0.5, 0.08],
+        [0.91, -0.14, 0.12],
+        [0.67, 0.09, 0.12],
       ],
       [
-        [[0, 1, 4], "dark"],
-        [[1, 2, 3], "shadow"],
-        [[1, 3, 4], "mid"],
+        [[0, 1, 2], "orange"],
+        [[0, 2, 4], "orange"],
+        [[0, 4, 3], "light"],
+        [[2, 3, 4], "edge"],
       ],
       colors
     ),
     material
   );
-  rear.position.set(-0.33, 0.96, -1.28);
+  flap.position.set(1.4, 0.47, 0.68);
 
-  const foreground = new Mesh(
-    foldGeometry(
+  const eyes = new Group();
+  eyes.position.y = 0.24;
+  const whites = new Mesh(
+    rectangleGeometry(
       [
-        [-1.31, 0.18, -0.31],
-        [0.1, -0.21, 0.02],
-        [1.23, 0.69, -0.37],
-        [0.65, -0.45, 0.22],
-        [-0.09, -0.59, 0],
-      ],
-      [
-        [[0, 1, 4], "shadow"],
-        [[1, 2, 3], "mid"],
-        [[1, 3, 4], "dark"],
+        [-1.26, -0.39, 0.83, 0.76, 0.67, "paper"],
+        [0.21, -0.38, 0.62, 0.55, 0.67, "paper"],
       ],
       colors
     ),
     material
   );
-  foreground.position.set(0.74, -1.22, -0.54);
-  world.add(rear, centerpiece, foreground);
+  const pupils = new Mesh(
+    rectangleGeometry(
+      [
+        [-0.96, -0.27, 0.28, 0.34, 0.68, "ink"],
+        [0.41, -0.26, 0.2, 0.27, 0.68, "ink"],
+      ],
+      colors
+    ),
+    material
+  );
+  const mouth = new Mesh(
+    rectangleGeometry([[-0.48, -0.78, 0.76, 0.1, 0.67, "ink"]], colors),
+    material
+  );
+  eyes.add(whites, pupils);
+  character.add(body, flap, eyes, mouth);
+  world.add(character);
 
   const portrait = window.matchMedia(
     "(orientation: portrait) and (max-width: 820px)"
@@ -173,18 +188,24 @@ export function mountFoldScene(container, onUnavailable) {
   let drawingHeight = 0;
 
   function draw() {
-    const sway = Math.sin((seconds * Math.PI * 2) / 19);
-    const breathe = Math.sin((seconds * Math.PI * 2) / 27);
-    centerpiece.position.y = 0.06 + breathe * 0.17;
-    centerpiece.rotation.set(
-      -0.06 + sway * 0.12,
-      -0.19 + breathe * 0.22,
-      -0.07 + sway * 0.054
+    const phase = (seconds % 9) / 9;
+    const sway = Math.sin(phase * Math.PI * 2);
+    const bob = Math.sin(phase * Math.PI * 4);
+    const surprise = gesture(phase, 0.2, 0.49);
+    const glance = gesture(phase, 0.28, 0.65);
+    const blink = gesture(phase, 0.7, 0.744);
+
+    character.position.y = bob * 0.1 + surprise * 0.15;
+    character.rotation.set(
+      0.04 + sway * 0.07 - surprise * 0.12,
+      -0.2 + sway * 0.11 - glance * 0.12,
+      -0.035 + sway * 0.035 + surprise * 0.13
     );
-    rear.rotation.z = -0.13 + breathe * 0.13;
-    rear.position.y = 0.98 + sway * 0.13;
-    foreground.rotation.z = 0.12 - sway * 0.12;
-    foreground.position.y = -1.17 - breathe * 0.13;
+    flap.rotation.y = 0.22 - surprise * 1.46;
+    flap.rotation.z = sway * 0.07 - surprise * 0.24;
+    pupils.position.x = glance * 0.17 - 0.055;
+    eyes.scale.y = 1 - blink * 0.94;
+    mouth.scale.x = 1 - glance * 0.34;
     renderer.render(world, camera);
     container.dataset.scene = "ready";
   }
@@ -195,10 +216,10 @@ export function mountFoldScene(container, onUnavailable) {
     if (!hasSize) return;
 
     const isPhone = landscape.matches || (portrait.matches && width < 590);
-    const pixelBudget = isPhone ? 130_000 : 330_000;
+    const pixelBudget = isPhone ? 46_000 : 130_000;
     const dpr = Math.min(
       window.devicePixelRatio || 1,
-      isPhone ? 1.25 : 2,
+      isPhone ? 0.65 : 0.8,
       Math.sqrt(pixelBudget / (width * height))
     );
     const nextWidth = Math.max(1, Math.floor(width * dpr));
@@ -213,16 +234,16 @@ export function mountFoldScene(container, onUnavailable) {
     camera.aspect = width / height;
     if (portrait.matches) {
       camera.fov = 33;
-      camera.position.set(0.24, 0.16, 10.8);
-      camera.lookAt(0.04, -0.32, 0.08);
+      camera.position.set(0.12, 0.32, 12.4);
+      camera.lookAt(0.16, -0.27, 0);
     } else if (landscape.matches) {
       camera.fov = 34;
-      camera.position.set(0.45, 0.47, 9.8);
-      camera.lookAt(-0.28, 0.06, 0);
+      camera.position.set(0.37, 0.48, 10.2);
+      camera.lookAt(0.27, 0.06, 0);
     } else {
       camera.fov = 31;
-      camera.position.set(0.58, 0.38, 9.8);
-      camera.lookAt(-0.1, 0.02, 0);
+      camera.position.set(0.55, 0.46, 14.4);
+      camera.lookAt(-0.35, 0.05, 0);
     }
     camera.updateProjectionMatrix();
     if (active) draw();
@@ -234,7 +255,7 @@ export function mountFoldScene(container, onUnavailable) {
 
     const delta = now - lastDraw;
     if (hasSize && now >= nextDraw - 1) {
-      // Ignore time spent suspended, so the fold resumes at its previous phase.
+      // Ignore time spent suspended, so the character resumes at its previous phase.
       if (lastDraw) seconds += Math.min(delta, 80) / 1000;
       lastDraw = now;
       nextDraw = Math.max(nextDraw + FRAME_INTERVAL, now + 4);
@@ -274,16 +295,10 @@ export function mountFoldScene(container, onUnavailable) {
     disposed = true;
     resizeObserver.disconnect();
     canvas.removeEventListener("webglcontextlost", handleContextLost);
-    for (const geometry of [
-      main.geometry,
-      crease,
-      rear.geometry,
-      foreground.geometry,
-    ]) {
-      geometry.dispose();
+    for (const mesh of [body, flap, whites, pupils, mouth]) {
+      mesh.geometry.dispose();
     }
     material.dispose();
-    creaseMaterial.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
     canvas.remove();
