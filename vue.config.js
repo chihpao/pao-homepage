@@ -1,8 +1,20 @@
 const CompressionPlugin = require("compression-webpack-plugin");
+const socials = require("./src/data/socials.json");
 
 module.exports = {
   assetsDir: "pao-assets",
   productionSourceMap: false, // 在生產環境禁用 source map
+
+  chainWebpack(config) {
+    config.plugin("html").tap(([options]) => {
+      const defaultParameters = options.templateParameters;
+      options.templateParameters = (...args) => ({
+        ...defaultParameters(...args),
+        socials: socials.filter(({ url }) => url?.trim()),
+      });
+      return [options];
+    });
+  },
 
   // 開發伺服器配置
   devServer: {

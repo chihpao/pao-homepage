@@ -1,5 +1,5 @@
 {
-  "name": "Pao Link",
+  "name": "Pao",
   "short_name": "Pao",
   "icons": [
     {
@@ -13,8 +13,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ef4b2f",
-  "background_color": "#f2eee3",
+  "theme_color": "#23201d",
+  "background_color": "#23201d",
   "display": "standalone",
   "start_url": "/",
   "scope": "/"

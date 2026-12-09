@@ -1,22 +1,85 @@
 <!doctype html>
 <html lang="zh-Hant">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Pao Link ｜ 阿保保</title>
-    <meta name="description" content="阿保保的數位工作桌。設計、專案管理、前端實驗與一些好玩的作品。">
-    <meta name="theme-color" content="#f2eee3">
-    <meta property="og:title" content="Pao Link ｜ 阿保保">
-    <meta property="og:description" content="阿保保的數位工作桌。作品、工具與生活。">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://chihpao.com/">
-    <link rel="canonical" href="https://chihpao.com/">
-    <link rel="apple-touch-icon" href="/pao-assets/apple-touch-icon.png">
-    <link rel="icon" href="/pao-assets/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="manifest" href="/pao-assets/site.webmanifest">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pao ｜ 阿保</title>
+    <meta name="description" content="阿保 / Pao。認真做事，認真怪。看看我的作品集，或到其他地方找我。" />
+    <meta name="theme-color" content="#23201d" />
+    <link rel="canonical" href="https://chihpao.com/" />
+    <meta property="og:title" content="Pao ｜ 阿保" />
+    <meta property="og:description" content="認真做事，認真怪。" />
+    <meta property="og:site_name" content="Pao" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:url" content="https://chihpao.com/" />
+    <meta property="og:image" content="https://chihpao.com/pao-assets/og-pao.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="深炭色底上寫著阿保 / Pao 與「認真做事，認真怪。」，右側是暖棕色的折面。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/pao-assets/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/pao-assets/pao.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/pao-assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/pao-assets/site.webmanifest" />
   </head>
   <body>
-    <noscript><p>請啟用 JavaScript 瀏覽 Pao Link，或直接開啟 <a href="/portfolio">作品集</a>。</p></noscript>
-    <div id="app"></div>
+    <div class="home" data-home>
+      <div class="scene" data-scene aria-hidden="true">
+        <div class="scene-still">
+          <div class="paper paper--back"></div>
+          <div class="paper paper--main">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div class="paper paper--front"></div>
+        </div>
+      </div>
+      <header class="masthead">
+        <svg class="seal" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M3 3h12v3h3v9h-3v3H6v3H3V3zm3 3v9h9V6H6z" />
+          <path class="seal-dot" d="M18 18h3v3h-3z" />
+        </svg>
+        <button class="motion-control" type="button" data-motion-control hidden>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+            <path class="pause-glyph" d="M4 3h2v10H4zm6 0h2v10h-2z" />
+            <path class="play-glyph" d="M5 2l8 6-8 6z" />
+          </svg>
+          <span data-motion-label>暫停動態</span>
+        </button>
+      </header>
+      <main class="hero" aria-labelledby="name">
+        <div class="hero-copy">
+          <h1 id="name">
+            <span class="name-zh">阿保</span><span class="name-slash">/</span><span class="name-en" lang="en">Pao</span>
+          </h1>
+          <p class="intro">認真做事，認真怪。</p>
+          <a class="portfolio-link" href="/portfolio">
+            <span class="marquee">
+              <span class="marquee-track">
+                <span class="marquee-copy"><span aria-hidden="true">↑↑</span>看看我的作品集<span aria-hidden="true">↑↑</span></span>
+                <span class="marquee-copy marquee-copy--repeat" aria-hidden="true">↑↑看看我的作品集↑↑</span>
+              </span>
+            </span>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+              <path d="M4 11h12V9h-2V7h2v2h2v2h2v2h-2v2h-2v2h-2v-2h2v-2H4z" />
+            </svg>
+          </a>
+          <% if (socials.length) { %>
+          <nav class="socials" aria-label="社群與聯絡">
+            <% for (const social of socials) { %>
+            <a href="<%- social.url %>" aria-label="<%- social.label %>" title="<%- social.label %>" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <% for (const data of social.paths) { %>
+                <path d="<%- data %>" />
+                <% } %>
+              </svg>
+            </a>
+            <% } %>
+          </nav>
+          <% } %>
+        </div>
+      </main>
+    </div>
   </body>
 </html>

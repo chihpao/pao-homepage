@@ -1,0 +1,46 @@
+[
+  {
+    "label": "Facebook",
+    "url": "https://www.facebook.com/chihpaoo",
+    "paths": [
+      "M5 2h6v2H5zm10 0h4v2h-4zM5 10h6v2H5zm10 0h4v2h-4zm4-6h2v6h-2zm-8 0h2v6h-2zM3 4h2v6H3zM0 18h2v4H0zm14 0h2v4h-2zm8 0h2v4h-2zM4 14h8v2H4zm12 0h4v2h-4zM2 16h2v2H2zm10 0h2v2h-2zm8 0h2v2h-2z"
+    ]
+  },
+  {
+    "label": "Instagram",
+    "url": "https://www.instagram.com/chihpaoo/",
+    "paths": [
+      "M4 5h4v2H4zm4-2h8v2H8zm8 2h4v2h-4zM2 7h2v12H2zm2 12h16v2H4zM20 7h2v12h-2zM10 8h4v2h-4zm0 6h4v2h-4zm-2-4h2v4H8zm6 0h2v4h-2z"
+    ]
+  },
+  {
+    "label": "GitHub",
+    "url": "https://github.com/chihpao",
+    "paths": [
+      "M11 18H9v-4h2v4Zm-4-1H5v-2h2v2Zm12-2v2h-2v-2h2ZM5 15H3v-2h2v2Zm16 0h-2v-2h2v2Zm-8-1h-2v-4h2v4ZM3 13H1v-2h2v2Zm20 0h-2v-2h2v2ZM5 11H3V9h2v2Zm16 0h-2V9h2v2Zm-6-1h-2V6h2v4ZM7 9H5V7h2v2Zm12 0h-2V7h2v2Z"
+    ]
+  },
+  {
+    "label": "Podcast（Spotify）",
+    "url": "https://open.spotify.com/show/2gMSpNkgeKlE2Nyu8Ru4gw?si=1dc4b8abc50c4bd9",
+    "paths": [
+      "M14 13h7v2h-7zm2 6h3v2h-3z",
+      "M14 13h2v8h-2zm5-6h2v12h-2zM3 13h7v2H3zm2 6h3v2H5z",
+      "M3 7h2v12H3zm5 6h2v8H8zM7 3h10v2H7zM5 5h2v2H5zm12 0h2v2h-2z"
+    ]
+  },
+  {
+    "label": "手機",
+    "url": "tel:+886970090113",
+    "paths": [
+      "M4 1h5v2H4zm5 2h2v4H9zM7 7h2v4H7zm-3 5h2v2H4zM2 3h2v9H2zm7 8h2v2H9zm2 2h2v2h-2zm2 2h4v2h-4zm4-2h4v2h-4zm4 2h2v5h-2zM6 14h2v2H6zm2 2h2v2H8zm2 2h2v2h-2zm2 2h9v2h-9z"
+    ]
+  },
+  {
+    "label": "Email",
+    "url": "mailto:chihpaoo@gmail.com",
+    "paths": [
+      "M6 8h2v2H6zm2 2h2v2H8zm10-2h-2v2h2zm-2 2h-2v2h2zm-6 2h4v2h-4zM2 6h2v12H2zm18 0h2v12h-2zM4 4h16v2H4zm0 14h16v2H4z"
+    ]
+  }
+]
