@@ -13,6 +13,7 @@ import {
 } from "three";
 
 const FRAME_INTERVAL = 1000 / 30;
+const FULL_TURN = Math.PI * 2;
 
 const boxPoints = [
   [-1.65, 1.18, 0.65],
@@ -28,6 +29,15 @@ const boxPoints = [
   [1.51, -0.85, 0.652],
   [0.66, 1.41, -0.66],
   [0.46, 1.09, 0.66],
+  [-1.27, -1.27, -0.68],
+  [-0.18, 1.31, -0.691],
+  [0.28, 1.33, -0.691],
+  [0.46, -0.85, -0.691],
+  [-0.01, -0.89, -0.691],
+  [0.62, -0.45, -0.694],
+  [1.31, -0.37, -0.694],
+  [1.33, -0.74, -0.694],
+  [0.64, -0.83, -0.694],
 ];
 
 const boxFaces = [
@@ -37,11 +47,21 @@ const boxFaces = [
   [[0, 5, 1], "light"],
   [[1, 5, 6], "mid"],
   [[1, 6, 2], "mid"],
+  [[0, 3, 13], "mid"],
+  [[0, 13, 4], "mid"],
+  [[4, 13, 6], "face"],
+  [[4, 6, 5], "face"],
+  [[3, 2, 6], "shadow"],
+  [[3, 6, 13], "shadow"],
   [[0, 7, 8], "light"],
   [[9, 10, 2], "shadow"],
   [[9, 2, 3], "shadow"],
   [[11, 5, 12], "edge"],
   [[12, 5, 1], "edge"],
+  [[14, 15, 16], "light"],
+  [[14, 16, 17], "light"],
+  [[18, 19, 20], "orange"],
+  [[18, 20, 21], "orange"],
 ];
 
 function rectangleGeometry(rectangles, colors) {
@@ -186,8 +206,25 @@ export function mountPaperBoxScene(container, onUnavailable) {
   let hasSize = false;
   let drawingWidth = 0;
   let drawingHeight = 0;
+  let yaw = 0;
+  let pitch = 0;
+  let targetYaw = 0;
+  let targetPitch = 0;
+  let mouseTurn = 0;
+  let followingMouse = false;
+  let drag;
+  const home = container.parentElement;
+  const input = document.createElement("div");
+  input.className = "scene-input";
+  input.setAttribute("aria-hidden", "true");
+  const inputEvents = new AbortController();
+  const options = { signal: inputEvents.signal };
 
-  function draw() {
+  function draw(elapsed = 0) {
+    const smoothing = 1 - Math.exp(-elapsed * 11);
+    yaw += (targetYaw - yaw) * smoothing;
+    pitch += (targetPitch - pitch) * smoothing;
+
     const phase = (seconds % 9) / 9;
     const sway = Math.sin(phase * Math.PI * 2);
     const bob = Math.sin(phase * Math.PI * 4);
@@ -197,9 +234,10 @@ export function mountPaperBoxScene(container, onUnavailable) {
 
     character.position.y = bob * 0.1 + surprise * 0.15;
     character.rotation.set(
-      0.04 + sway * 0.07 - surprise * 0.12,
-      -0.2 + sway * 0.11 - glance * 0.12,
-      -0.035 + sway * 0.035 + surprise * 0.13
+      pitch + 0.04 + sway * 0.07 - surprise * 0.12,
+      yaw - 0.2 + sway * 0.11 - glance * 0.12,
+      -0.035 + sway * 0.035 + surprise * 0.13,
+      "YXZ"
     );
     flap.rotation.y = 0.22 - surprise * 1.46;
     flap.rotation.z = sway * 0.07 - surprise * 0.24;
@@ -256,10 +294,11 @@ export function mountPaperBoxScene(container, onUnavailable) {
     const delta = now - lastDraw;
     if (hasSize && now >= nextDraw - 1) {
       // Ignore time spent suspended, so the character resumes at its previous phase.
-      if (lastDraw) seconds += Math.min(delta, 80) / 1000;
+      const elapsed = lastDraw ? Math.min(delta, 80) / 1000 : 0;
+      seconds += elapsed;
       lastDraw = now;
       nextDraw = Math.max(nextDraw + FRAME_INTERVAL, now + 4);
-      draw();
+      draw(elapsed);
     }
     frame = window.requestAnimationFrame(tick);
   }
@@ -283,9 +322,57 @@ export function mountPaperBoxScene(container, onUnavailable) {
     onUnavailable();
   }
 
+  function followMouse(event) {
+    if (!active || drag || event.pointerType !== "mouse") return;
+    const { left, top, width, height } = home.getBoundingClientRect();
+    const pointerYaw = ((event.clientX - left) / width - 0.5) * FULL_TURN;
+    if (!followingMouse) {
+      mouseTurn = Math.round((yaw - pointerYaw) / FULL_TURN) * FULL_TURN;
+      followingMouse = true;
+    }
+    targetYaw = mouseTurn + pointerYaw;
+    targetPitch = ((event.clientY - top) / height - 0.5) * 0.45;
+  }
+
+  function resetMouse(event) {
+    if (event.pointerType !== "mouse" || !followingMouse) return;
+    followingMouse = false;
+    targetYaw = Math.round(yaw / FULL_TURN) * FULL_TURN;
+    targetPitch = 0;
+  }
+
+  function startDrag(event) {
+    if (!active || drag || event.pointerType === "mouse") return;
+    input.setPointerCapture(event.pointerId);
+    drag = {
+      id: event.pointerId,
+      x: event.clientX,
+      yaw: targetYaw,
+      travel: Math.max(160, Math.min(input.clientWidth * 0.65, 280)),
+    };
+    followingMouse = false;
+    targetPitch = 0;
+  }
+
+  function moveDrag(event) {
+    if (!active || event.pointerId !== drag?.id) return;
+    targetYaw = drag.yaw + ((event.clientX - drag.x) / drag.travel) * FULL_TURN;
+  }
+
+  function endDrag(event) {
+    if (event.pointerId === drag?.id) drag = undefined;
+  }
+
+  home.addEventListener("pointermove", followMouse, options);
+  home.addEventListener("pointerleave", resetMouse, options);
+  input.addEventListener("pointerdown", startDrag, options);
+  input.addEventListener("pointermove", moveDrag, options);
+  input.addEventListener("lostpointercapture", endDrag, options);
+
   const resizeObserver = new ResizeObserver(resize);
   canvas.addEventListener("webglcontextlost", handleContextLost);
   container.appendChild(canvas);
+  container.after(input);
   resizeObserver.observe(container);
   resize();
 
@@ -293,6 +380,8 @@ export function mountPaperBoxScene(container, onUnavailable) {
     if (disposed) return;
     setActive(false);
     disposed = true;
+    inputEvents.abort();
+    input.remove();
     resizeObserver.disconnect();
     canvas.removeEventListener("webglcontextlost", handleContextLost);
     for (const mesh of [body, flap, whites, pupils, mouth]) {

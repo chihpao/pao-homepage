@@ -256,6 +256,18 @@ h1 {
   mask-image: linear-gradient(to right, transparent, #000 20%);
 }
 
+.scene-input {
+  position: absolute;
+  inset: 18% 7% 18% 54%;
+  z-index: 2;
+  pointer-events: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+[data-motion] [data-scene="ready"] + .scene-input {
+  pointer-events: auto;
+}
+
 .scene::before {
   content: "";
   position: absolute;
@@ -350,6 +362,11 @@ h1 {
     mask-image: linear-gradient(to bottom, transparent, #000 12% 75%, transparent);
   }
 
+  .scene-input {
+    inset: min(9%, 7rem) 10% auto;
+    block-size: min(41svh, 30rem);
+  }
+
   .scene-still {
     inset-block-start: -12%;
     inset-inline-start: 0;
@@ -406,6 +423,10 @@ h1 {
   .scene {
     inset-inline-start: 46%;
   }
+
+  .scene-input {
+    inset: 9% 3% 9% 49%;
+  }
 }
 
 @media (max-width: 330px) and (orientation: portrait) {
@@ -416,6 +437,10 @@ h1 {
 
   .scene {
     block-size: min(43svh, 16rem);
+  }
+
+  .scene-input {
+    block-size: min(30svh, 13rem);
   }
 }
 
@@ -442,7 +467,8 @@ h1 {
 }
 
 @media (forced-colors: active) {
-  .scene {
+  .scene,
+  .scene-input {
     display: none;
   }
 
