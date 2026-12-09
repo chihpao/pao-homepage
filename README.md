@@ -1,6 +1,12 @@
 # Pao 首頁
 
-主站根目錄的個人品牌入口。正式入口是 [chihpao.com](https://chihpao.com/)，開發候選從 `9cc1583` 的首頁原始碼分出。
+主站的個人品牌首頁，於 2026-12-09 正式上線。平常從 [www.chihpao.com](https://www.chihpao.com/) 開啟，瀏覽器會轉到 [chihpao.com](https://chihpao.com/)。GitHub 的預設分支和發布分支都是 `main`。
+
+## 之後怎麼改首頁
+
+1. 從 [首頁程式碼的 main 分支](https://github.com/chihpao/pao-linktree/tree/main) 開始。在 GitHub 上可以打開檔案、按鉛筆編輯，先存到新分支再開 Pull Request。需要同時改多個檔案或先看畫面時，可以在本機從 `main` 開分支，依下方的本機操作開預覽。
+2. 要改名字、自介、作品集按鈕的文字或連結，就改 [public/index.html](public/index.html)。要改社群或聯絡方式，就改 [src/data/socials.json](src/data/socials.json)。要改配色、字體、間距或手機版，就改 [home.css](src/assets/styles/home.css)。要改折面浮動的方式，就改 [fold-scene.js](src/home/fold-scene.js)。
+3. 確認改動後，把 Pull Request 合併到 `main`。如果直接推送到 `main`，也會開始發布。首頁改動時，順手更新這份 README 或相關說明，讓下次找得到入口。
 
 ## 本機操作
 
@@ -25,24 +31,20 @@ pnpm.cmd run build
 - 社群 URL、標籤和 SVG 路徑集中在 [socials.json](src/data/socials.json)。空白 `url` 在建置時略過。六個 SVG 使用 [Pixelarticons 2.4.2](https://github.com/halfmage/pixelarticons/releases/tag/v2.4.2) 的 `users`、`camera`、`code`、`headphone`、`phone`、`mail`，部署產物附 [MIT 授權和著作權通知](public/pao-assets/pixelarticons-license.txt)。
 - 配色、字體、靜態折面與版面見 [home.css](src/assets/styles/home.css)。[入口程式](src/main.js) 控制暫停與載入，[Three.js 場景](src/home/fold-scene.js) 負責鏡頭、低頻迴圈及資源釋放。[OG 圖](public/pao-assets/og-pao.png) 是以首頁原創靜態版面輸出的 1200×630 PNG。
 
-## 自動發布正式首頁
+## 怎麼發布與確認成功
 
-`main` 是這份 repo 的首頁發布分支。每次推送或合併到 `main`，GitHub Actions 會在 Node.js 22.12.0 與 pnpm 10.9.0 執行 lint、單元測試及建置。全部通過後，才以 Direct Upload 將 `dist/` 傳到 Cloudflare Pages 的 `chihpao-home` Production，再核對 Pages 網址與主網域已提供本次建置的首頁資產。工作流程見 [publish-home.yml](.github/workflows/publish-home.yml)。
+1. **把改動合併到 `main`。** GitHub Actions 會先檢查程式、跑測試，再產出網站成品。全部通過，才把 `dist/` 上傳到 Cloudflare Pages 的 `chihpao-home` 正式環境。
+2. **到 [GitHub Actions](https://github.com/chihpao/pao-linktree/actions/workflows/publish-home.yml) 看最新一筆。** 找到這次提交，點進 **Publish Pao homepage**。看到整筆綠勾，且 **Publish to chihpao-home** 和 **Verify the public homepage** 都成功，代表已上傳且公開網址已提供新版。
+3. **打開 [正式首頁](https://www.chihpao.com/) 看這次改的地方。** 確認新文字或連結有出現，並點一次作品集入口。想查 Cloudflare 的上傳紀錄，可到 **Workers 和 Pages → chihpao-home → 部署 → Production**，看最新一筆。 [Cloudflare 管理頁](https://dash.cloudflare.com/)
+4. **看到紅叉時，先點開失敗的步驟。** 建置或測試失敗時，修正後再合併到 `main`。上傳失敗時，看該步驟的錯誤。若上傳成功、公開驗證失敗，先核對正式首頁實際顯示哪一版，再決定是否重跑。需要退回上一版時，在 `main` 反轉對應的提交，讓同一套流程發布回退版。
 
-首次啟用時，在 GitHub repo 的 **Settings → Secrets and variables → Actions** 新增以下 repository secrets。
-
-| Secret | 值 |
-| --- | --- |
-| `PAO_PAGES_API_TOKEN` | Cloudflare API Token，權限為 Account → Cloudflare Pages → Edit，帳戶範圍限 `chihpao-home` 所屬帳戶。 |
-| `PAO_CLOUDFLARE_ACCOUNT_ID` | 同一 Cloudflare 帳戶的 Account ID。 |
-
-若第一次執行因缺少 secrets 而失敗，填好後到 GitHub **Actions → Publish Pao homepage** 重跑該次工作流程。推送 `main` 或重跑發布流程會更新正式首頁。其他分支可以先用本機建置檢查，既有 `master` 維持原本用途。作業失敗時在 GitHub Actions 確認是檢查、上傳還是公開驗證未通過。需要回到上一版時，在 `main` 反轉對應提交，讓流程重新建置並發布。
+目前發布方式是 GitHub 建置後直接上傳成品，Cloudflare Pages 接收檔案。工作流程見 [publish-home.yml](.github/workflows/publish-home.yml)。GitHub repo 已設定 `PAO_PAGES_API_TOKEN` 和 `PAO_CLOUDFLARE_ACCOUNT_ID`。平常改首頁沿用這兩筆 **Actions Secrets**。 [GitHub Secrets 設定](https://github.com/chihpao/pao-linktree/settings/secrets/actions)
 
 ## 2026-12-09 維護紀錄
 
 - 首頁改成單屏的「阿保 / Pao」，「↑↑看看我的作品集↑↑」直接開 `/portfolio`。折面與跑馬燈共用暫停控制。已測空網址略過、停用 JavaScript、減少動態、Three.js 分包延遲或失敗、WebGL 不可用、WebGL context lost、隱藏／離開視口、手動暫停、旋轉與頁面卸載。
-- 正式首頁與 `chihpao-home.pages.dev` 提供的 HTML、兩個 JS 和 CSS 相符。以 `9cc1583` 的鎖檔重建後，兩個 JS 僅差 webpack 模組編號，CSS 相同。已由 Cloudflare Production 與建置設定截圖確認，該 Pages 專案採 Direct Upload。
-- 正式站 `/portfolio/` 與 `/portfolio/en/` 實測 HTTP 200 且保留 `noindex, nofollow`。FlowNest、Dinner Picker 與 Stupid Cat 代表路徑實測 HTTP 200。候選留在本機工作樹。
+- 改版前已核對正式首頁與 `chihpao-home.pages.dev` 的資產一致，當時的首頁來源可重現至 `9cc1583`。已由 Cloudflare Production 與建置設定截圖確認，該 Pages 專案採 Direct Upload。
+- 正式站 `/portfolio/` 與 `/portfolio/en/` 實測 HTTP 200 且保留 `noindex, nofollow`。FlowNest、Dinner Picker 與 Stupid Cat 代表路徑實測 HTTP 200。[首次正式發布](https://github.com/chihpao/pao-linktree/actions/runs/48259548170) 在第二次執行成功，發布的是 `ee8c93d`。正式網址以無視窗 Edge 在 390×844 與 1280×800 重驗，折面背景載入、六個社群入口顯示，作品集按鈕指到 `/portfolio`。
 
 ### 這台電腦的驗證環境
 
