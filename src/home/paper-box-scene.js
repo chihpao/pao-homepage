@@ -209,6 +209,7 @@ export function mountPaperBoxScene(container, onUnavailable) {
   let lastDraw = 0;
   let nextDraw = 0;
   let seconds = 0;
+  let parcelSignalAt = -1;
   let hasSize = false;
   let drawingWidth = 0;
   let drawingHeight = 0;
@@ -234,7 +235,10 @@ export function mountPaperBoxScene(container, onUnavailable) {
     const phase = (seconds % 9) / 9;
     const sway = Math.sin(phase * Math.PI * 2);
     const bob = Math.sin(phase * Math.PI * 4);
-    const surprise = gesture(phase, 0.2, 0.49);
+    const parcelElapsed = seconds - parcelSignalAt;
+    const parcelSignal =
+      parcelElapsed < 0.8 ? Math.sin((parcelElapsed / 0.8) * Math.PI) : 0;
+    const surprise = Math.max(gesture(phase, 0.2, 0.49), parcelSignal * 0.82);
     const glance = gesture(phase, 0.28, 0.65);
     const blink = gesture(phase, 0.7, 0.744);
 
@@ -420,6 +424,13 @@ export function mountPaperBoxScene(container, onUnavailable) {
     container.after(permissionButton);
   }
 
+  const parcelLink = home.querySelector(".portfolio-link");
+  const cueParcel = () => {
+    if (active && seconds - parcelSignalAt > 0.4) parcelSignalAt = seconds;
+  };
+  parcelLink?.addEventListener("pointerenter", cueParcel, options);
+  parcelLink?.addEventListener("focus", cueParcel, options);
+  parcelLink?.addEventListener("pointerdown", cueParcel, options);
   home.addEventListener("pointermove", followMouse, options);
   home.addEventListener("pointerleave", resetMouse, options);
   enableTilt();

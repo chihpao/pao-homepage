@@ -129,18 +129,18 @@ h1 {
 
 .portfolio-link {
   display: inline-grid;
-  align-items: center;
-  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) 3.25rem;
   position: relative;
   inline-size: min(100%, 18.25rem);
-  min-block-size: 3.625rem;
+  min-block-size: 4.25rem;
   border: 1px solid var(--action);
   border-radius: 2px;
   background: var(--action);
   box-shadow: 4px 4px 0 var(--action-shadow);
   color: var(--deep-ink);
-  font-size: 1rem;
-  font-weight: 750;
+  font-size: 1.0625rem;
+  font-weight: 800;
   text-decoration: none;
 }
 
@@ -149,55 +149,23 @@ h1 {
   background: var(--action-hover);
 }
 
-.marquee-label {
-  padding-inline: 0.75rem;
-  text-align: center;
+.parcel-label {
+  display: grid;
+  align-content: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0.9rem;
 }
 
-.marquee {
-  display: none;
-  overflow: hidden;
+.parcel-caption {
+  font: 750 0.62rem/1.25 ui-monospace, monospace;
+  letter-spacing: 0.12em;
 }
 
-.marquee-track,
-.marquee-group {
-  display: flex;
-  inline-size: max-content;
-}
-
-.marquee-group {
-  flex: none;
-}
-
-.marquee-copy {
-  flex: none;
-  padding-inline: 0 1.75rem;
-  white-space: nowrap;
-  letter-spacing: 0.055em;
-}
-
-[data-motion] .marquee-label {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  padding: 0;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-[data-motion] .marquee {
-  display: block;
-}
-
-[data-motion] .marquee-track {
-  animation: marquee 12s linear infinite;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
+.parcel-stub {
+  display: grid;
+  place-items: center;
+  border-inline-start: 1px dashed currentColor;
+  background: #842d1c15;
 }
 
 .socials {
@@ -458,18 +426,7 @@ h1 {
     transition: none !important;
   }
 
-  [data-motion] .marquee {
-    display: none;
-  }
 
-  [data-motion] .marquee-label {
-    position: static;
-    inline-size: auto;
-    block-size: auto;
-    padding-inline: 0.75rem;
-    clip-path: none;
-    white-space: normal;
-  }
 }
 
 @media (forced-colors: active) {
@@ -487,4 +444,146 @@ h1 {
   :focus-visible {
     outline-color: Highlight;
   }
+}
+
+/* The same parcel rhythm holds below 390px; keep each link a full-size target. */
+@media (max-width: 820px) and (orientation: portrait) {
+  .scene {
+    inset-block-start: min(10%, 7rem);
+    block-size: min(55svh, 37rem);
+  }
+
+  .portfolio-link {
+    inline-size: min(100%, 18.25rem);
+  }
+}
+
+@media (min-width: 315px) and (max-width: 330px) and (orientation: portrait) {
+  .scene {
+    block-size: min(49svh, 22rem);
+  }
+
+  .hero {
+    padding-block-end: clamp(4.25rem, 11svh, 5.25rem);
+  }
+
+  .socials {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    inline-size: 100%;
+    max-inline-size: none;
+    gap: 0;
+  }
+
+  .socials a {
+    inline-size: 100%;
+  }
+
+  .socials a:focus-visible {
+    z-index: 1;
+    outline-offset: 1px;
+  }
+}
+
+/* The tear-off edge responds with the orange flap; the destination never moves. */
+.parcel-stub {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.parcel-stub::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(-42deg, transparent 0 5px, #681e1030 5px 6px);
+  opacity: 0.18;
+  transform: translateX(-30%);
+}
+
+[data-motion] .parcel-stub::before,
+[data-motion] .parcel-stub svg {
+  transition: transform 235ms cubic-bezier(0.22, 0.75, 0.3, 1), opacity 235ms ease;
+}
+
+.portfolio-link:is(:focus-visible, :active) .parcel-stub::before {
+  opacity: 1;
+  transform: none;
+}
+
+.portfolio-link:is(:focus-visible, :active) .parcel-stub svg {
+  transform: translate(3px, -3px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-link:hover .parcel-stub::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .portfolio-link:hover .parcel-stub svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Printed registration frame for Pao's parcel; kept separate from live canvas. */
+.parcel-register {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inset-inline-start: 6%;
+  inline-size: min(79%, 48rem);
+  block-size: min(75%, 39rem);
+  overflow: visible;
+  color: #b78d6b;
+  opacity: .62;
+}
+.parcel-marks { stroke: currentColor; stroke-width: 1; }
+.parcel-trace { stroke: var(--action); stroke-width: 1.5; }
+.parcel-trace path:first-child { stroke-dasharray: .075 .925; stroke-dashoffset: .94; }
+.parcel-trace path:last-child { opacity: .45; }
+.home[data-motion] .parcel-trace path:first-child {
+  animation: parcel-register-pass 5.4s cubic-bezier(.35,.08,.29,1) infinite;
+}
+.home[data-motion] .parcel-trace path:last-child {
+  animation: parcel-register-ink 5.4s ease-in-out infinite;
+}
+@keyframes parcel-register-pass {
+  0%,18% { stroke-dashoffset: .94; opacity: 0; }
+  32% { opacity: .68; }
+  69% { opacity: .87; }
+  84%,100% { stroke-dashoffset: .09; opacity: 0; }
+}
+@keyframes parcel-register-ink {
+  0%,100% { opacity: .45; }
+  71% { opacity: .78; }
+}
+@media (max-width:820px) and (orientation:portrait) {
+  .parcel-register { inset-inline-start: 0; inline-size: 88%; block-size: 90%; }
+}
+
+/* A hand-cut shipping board creates a second plane under the live box. */
+.dispatch-board {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inset-inline-start: 6%;
+  inline-size: min(82%, 49rem);
+  block-size: min(78%, 41rem);
+  opacity: .83;
+  overflow: visible;
+}
+.dispatch-fold { opacity: .5; }
+.home[data-motion] .dispatch-fold {
+  stroke-dasharray: .19 .81;
+  animation: dispatch-ink 6.3s ease-in-out infinite;
+}
+@keyframes dispatch-ink {
+  0%,20% { opacity: 0; stroke-dashoffset: .95; }
+  37%,62% { opacity: .82; }
+  81%,100% { opacity: 0; stroke-dashoffset: .06; }
+}
+@media (max-width:820px) and (orientation:portrait) {
+  .dispatch-board { inset-inline-start: 0; inline-size: 92%; block-size: 92%; }
 }
