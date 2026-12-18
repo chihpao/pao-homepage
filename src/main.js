@@ -14,6 +14,23 @@ if (window.location.pathname !== "/") {
   );
 }
 
+const helloButton = home.querySelector("[data-hello]");
+const helloAnswer = home.querySelector("[data-hello-answer]");
+let helloTimer;
+if (helloButton && helloAnswer) {
+  helloButton.hidden = false;
+  helloButton.addEventListener("click", () => {
+    home.dataset.hello = "sent";
+    helloAnswer.textContent = "你好！";
+    home.dispatchEvent(new Event("pao:hello"));
+    window.clearTimeout(helloTimer);
+    helloTimer = window.setTimeout(() => {
+      delete home.dataset.hello;
+      helloAnswer.textContent = "";
+    }, 1350);
+  });
+}
+
 let scene;
 let paperBoxScene;
 let loading = false;

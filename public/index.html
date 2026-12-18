@@ -26,44 +26,6 @@
   </head>
   <body>
     <div class="home" data-home>
-      <div class="scene" data-scene aria-hidden="true">
-        <svg class="dispatch-board" viewBox="0 0 500 390" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="board-tone" x1="0" x2="1" y1="1" y2="0" gradientUnits="objectBoundingBox">
-              <stop stop-color="#927050"/><stop offset=".66" stop-color="#b68a61"/><stop offset="1" stop-color="#d49b70"/>
-            </linearGradient>
-            <pattern id="board-stock" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#351e17" stroke-opacity=".22" stroke-width=".55"/></pattern>
-          </defs>
-          <path fill="#311e18" opacity=".75" d="m67 100 268-38 97 79 22 127-73 48-273 27-69-65z"/>
-          <path fill="url(#board-tone)" d="m51 94 277-40 112 81 12 114-78 52-266 20-61-55z"/>
-          <path fill="url(#board-stock)" d="m51 94 277-40 112 81 12 114-78 52-266 20-61-55z"/>
-          <path fill="#794e38" d="m328 54 112 81-80-17zM452 249l-78 52-35 3 57-37z"/>
-          <path class="dispatch-fold" fill="none" pathLength="1" stroke="#ef9f78" stroke-width="1.25" stroke-linecap="round" d="m50 266 58 55 266-20 78-52"/>
-        </svg>
-        <svg class="parcel-register" viewBox="0 0 500 390" aria-hidden="true" focusable="false">
-          <g class="parcel-marks" fill="none" vector-effect="non-scaling-stroke">
-            <path d="M28 72V42h30m384 0h30v30M28 299v30h30m384 0h30v-30"/>
-            <path d="M28 352H472" stroke-dasharray="2 6"/>
-            <path d="M28 343v18m444-18v18m-222-9v9"/>
-          </g>
-          <g class="parcel-trace" fill="none" vector-effect="non-scaling-stroke">
-             <path d="M28 352H472" pathLength="1"/>
-             <path d="M29 72V43h29m384 286h29v-29"/>
-          </g>
-        </svg>
-
-        <svg class="scene-still" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
-          <path fill="var(--fold-dark)" opacity=".75" d="M86 293l80-14 162 7 24 11-92 9-154-5z" />
-          <path fill="var(--fold-light)" d="M91 108l71-48 172 20-44 42z" />
-          <path fill="var(--fold-face)" d="M91 108l199 14 10 156-200 12z" />
-          <path fill="var(--fold-mid)" d="M290 122l44-42 4 151-38 47z" />
-          <path fill="var(--fold-shadow)" d="M100 265l199-8 1 21-200 12z" />
-          <path fill="var(--fold-edge)" d="M91 108l75 11-50 43-18 80z" />
-          <path fill="var(--action)" d="M290 164l62-22 22 45-74 19z" />
-          <path fill="var(--paper)" d="M126 157h54v48h-54zm87 17h39v35h-39z" />
-          <path fill="var(--deep-ink)" d="M150 175h19v23h-19zm83 9h13v18h-13zm-57 54h48v6h-48z" />
-        </svg>
-      </div>
       <header class="masthead">
         <svg class="seal" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
           <path fill="currentColor" d="M3 3h12v3h3v9h-3v3H6v3H3V3zm3 3v9h9V6H6z" />
@@ -76,7 +38,7 @@
             <span class="name-zh">阿保</span><span class="name-slash">/</span><span class="name-en" lang="en">Pao</span>
           </h1>
           <p class="intro">認真做事，認真怪。</p>
-          <a class="portfolio-link" href="/portfolio">
+          <a class="portfolio-link" href="https://chihpao.com/portfolio/">
             <span class="parcel-label">
               <span class="parcel-caption" aria-hidden="true">PAO / SELECTED WORK</span>
               <span class="parcel-title">看看我的作品集</span>
@@ -87,21 +49,38 @@
               </svg>
             </span>
           </a>
-          <% if (socials.length) { %>
-          <nav class="socials" aria-label="社群與聯絡">
-            <% for (const social of socials) { %>
-            <a href="<%- social.url %>" aria-label="<%- social.label %>" title="<%- social.label %>" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-                <% for (const data of social.paths) { %>
-                <path d="<%- data %>" />
-                <% } %>
-              </svg>
-            </a>
-            <% } %>
-          </nav>
-          <% } %>
         </div>
       </main>
+      <div class="scene" data-scene>
+        <svg class="scene-still" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
+          <path fill="var(--fold-dark)" opacity=".75" d="M86 293l80-14 162 7 24 11-92 9-154-5z" />
+          <path fill="var(--fold-light)" d="M91 108l71-48 172 20-44 42z" />
+          <path fill="var(--fold-face)" d="M91 108l199 14 10 156-200 12z" />
+          <path fill="var(--fold-mid)" d="M290 122l44-42 4 151-38 47z" />
+          <path fill="var(--fold-shadow)" d="M100 265l199-8 1 21-200 12z" />
+          <path fill="var(--fold-edge)" d="M91 108l75 11-50 43-18 80z" />
+          <path fill="var(--action)" d="M290 164l62-22 22 45-74 19z" />
+          <path fill="var(--paper)" d="M126 157h54v48h-54zm87 17h39v35h-39z" />
+          <path fill="var(--deep-ink)" d="M150 175h19v23h-19zm83 9h13v18h-13zm-57 54h48v6h-48z" />
+        </svg>
+        <button class="scene-hello" type="button" data-hello hidden aria-label="向紙箱怪打招呼"></button>
+        <span class="scene-answer" role="status" data-hello-answer></span>
+      </div>
+      <footer class="contact-strip">
+        <% if (socials.length) { %>
+        <nav class="socials" aria-label="社群與聯絡">
+          <% for (const social of socials) { %>
+          <a href="<%- social.url %>" aria-label="<%- social.label %>" title="<%- social.label %>" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+              <% for (const data of social.paths) { %>
+              <path d="<%- data %>" />
+              <% } %>
+            </svg>
+          </a>
+          <% } %>
+        </nav>
+        <% } %>
+      </footer>
     </div>
   </body>
 </html>

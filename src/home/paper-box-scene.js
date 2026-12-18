@@ -431,6 +431,7 @@ export function mountPaperBoxScene(container, onUnavailable) {
   parcelLink?.addEventListener("pointerenter", cueParcel, options);
   parcelLink?.addEventListener("focus", cueParcel, options);
   parcelLink?.addEventListener("pointerdown", cueParcel, options);
+  home.addEventListener("pao:hello", cueParcel, options);
   home.addEventListener("pointermove", followMouse, options);
   home.addEventListener("pointerleave", resetMouse, options);
   enableTilt();
