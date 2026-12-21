@@ -80,12 +80,9 @@ body {
 }
 
 .seal {
-  color: var(--paper);
-  shape-rendering: crispEdges;
-}
-
-.seal-dot {
-  fill: var(--action);
+  display: block;
+  inline-size: 44px;
+  block-size: 44px;
 }
 
 .hero {
@@ -140,11 +137,12 @@ h1 {
 
 .portfolio-link {
   display: inline-grid;
-  align-items: stretch;
-  grid-template-columns: minmax(0, 1fr) 3.25rem;
+  place-items: center;
   position: relative;
   inline-size: min(100%, 18.25rem);
   min-block-size: 4.25rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
   border: 1px solid var(--action);
   border-radius: 2px;
   background: var(--action);
@@ -158,25 +156,6 @@ h1 {
 .portfolio-link:hover,
 .portfolio-link:focus-visible {
   background: var(--action-hover);
-}
-
-.parcel-label {
-  display: grid;
-  align-content: center;
-  gap: 0.15rem;
-  padding: 0.5rem 0.9rem;
-}
-
-.parcel-caption {
-  font: 750 0.62rem/1.25 ui-monospace, monospace;
-  letter-spacing: 0.12em;
-}
-
-.parcel-stub {
-  display: grid;
-  place-items: center;
-  border-inline-start: 1px dashed currentColor;
-  background: #842d1c15;
 }
 
 .socials {
@@ -496,48 +475,6 @@ h1 {
   }
 }
 
-/* The tear-off edge responds with the orange flap; the destination never moves. */
-.parcel-stub {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.parcel-stub::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: repeating-linear-gradient(-42deg, transparent 0 5px, #681e1030 5px 6px);
-  opacity: 0.18;
-  transform: translateX(-30%);
-}
-
-[data-motion] .parcel-stub::before,
-[data-motion] .parcel-stub svg {
-  transition: transform 235ms cubic-bezier(0.22, 0.75, 0.3, 1), opacity 235ms ease;
-}
-
-.portfolio-link:is(:focus-visible, :active) .parcel-stub::before {
-  opacity: 1;
-  transform: none;
-}
-
-.portfolio-link:is(:focus-visible, :active) .parcel-stub svg {
-  transform: translate(3px, -3px);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .portfolio-link:hover .parcel-stub::before {
-    opacity: 1;
-    transform: none;
-  }
-
-  .portfolio-link:hover .parcel-stub svg {
-    transform: translate(3px, -3px);
-  }
-}
-
 .home { grid-template-rows:44px minmax(0,1fr) auto; }
 .home::after { display:none; }
 .contact-strip { min-width:0; display:flex; align-items:center; justify-content:flex-end; gap:.6rem; border-top:1px solid var(--line); padding-block-start:.65rem; z-index:2; }
@@ -657,22 +594,6 @@ h1 {
   cursor: grabbing;
 }
 
-.scene-hint {
-  position: absolute;
-  inset-block-start: calc(100% + 2.5rem);
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  color: var(--quiet-paper);
-  font: 500 clamp(.72rem, 1vw, .86rem)/1.3 var(--font-body);
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: .88;
-}
-
-.scene:not([data-scene="ready"]) [data-drag-hint] {
-  display: none;
-}
-
 .scene-answer:not(:empty) {
   border: 1px solid #d6a17e66;
   border-radius: 3px 3px 3px 0;
@@ -687,14 +608,6 @@ h1 {
 [data-motion][data-hello] .scene-answer {
   animation: greeting-appear 330ms cubic-bezier(.18, .78, .24, 1.15) both;
   transform-origin: left bottom;
-}
-
-[data-motion] .seal-dot {
-  transition: fill 200ms ease;
-}
-
-[data-motion]:has(.portfolio-link:is(:hover, :focus-visible)) .seal-dot {
-  fill: var(--paper);
 }
 
 .contact-strip .socials a {
@@ -737,13 +650,29 @@ h1 {
     inline-size: 50%;
   }
 
-  .scene-hint {
-    inset-block-start: calc(100% + 1.8rem);
-  }
 }
 
-@media (max-height: 510px) and (orientation: landscape) {
-  .scene-hint { inset-block-start: calc(100% + 1.3rem); }
+@media (max-width: 740px) and (max-height: 510px) and (orientation: landscape) {
+  .hero-copy {
+    inline-size: min(100%, 43vw);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 20cqi, 4rem);
+    gap: 0 .4rem;
+  }
+
+  .intro {
+    font-size: clamp(.9rem, 2.8dvh, 1.125rem);
+  }
+
+  .home .scene {
+    inset: 10% 2% 15% 52%;
+  }
+
+  .scene-hello {
+    inset-inline-start: 50%;
+  }
 }
 
 @media (forced-colors: active) {
