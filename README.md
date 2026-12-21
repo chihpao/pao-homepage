@@ -2,11 +2,14 @@
 
 主站的個人品牌首頁，於 2026-12-09 正式上線。平常從 [www.chihpao.com](https://www.chihpao.com/) 開啟，瀏覽器會轉到 [chihpao.com](https://chihpao.com/)。GitHub 的預設分支和發布分支都是 `main`。
 
-## 2026-12-22｜TATA 本機預覽
+## 2026-12-22｜TATA 暖陽窗台互動首頁
 
-分支 design/tata-home-20261222 目前僅本機。取代舊五幕版，首頁以單張 1＋4 混合插畫及窗景組成。桌機點擊、手機觸摸或 Tab 選取後按 Enter／空白鍵。下方可握手、蹭蹭、甩尾與睡覺／起床。音效預設關閉。
+取代舊紙箱怪與初版單圖試作，以使用者選定的 `TATA-04-1plus4.png` 色鉛筆插畫為角色基準，重建為可互動的窗台生活空間：
 
-[動作與圖層](src/home/tata.js) 使用 1448×1086 座標，換圖需同步校正遮罩。互動由 [入口](src/main.js) 控制。[指令](src/home/commands.js) 只處理本機動作，保留未注入的 Gemini 接口，無文字框、無金鑰。四種尺寸 Chrome 測試、lint、5 個既有單測及建置已過，仍需動作逐格覆驗與手機實機檢查。
+- **無接縫分層角色骨架**（[tata.js](src/home/tata.js)、[physics.js](src/home/physics.js)）：透過邊緣去背與顏色反混合將 TATA 拆為 6 張透明 WebP 圖層（`body`、`tail`、`paw`、`head`、`ear-l`、`ear-r`），搭配二階彈簧慣性、錨定胸腔呼吸、10 點樣條曲線尾巴擺動、2.5D 頭部視差、瞳孔追視與縮放、柔順眨眼與「慢眨眼飛吻」、自主生活狀態機（主動提醒、打瞌睡、午睡、醒來伸懶腰），以及完整部位觸摸反應（鼻尖點點、耳朵抖動、下巴呼嚕＋踏踏、摸頭蹭蹭、握手、甩尾、摸背）。
+- **日夜光影與窗邊互動**（[atmosphere.js](src/home/atmosphere.js)）：依訪客當地時間切換清晨／午後／黃昏／夜晚（夜晚含星空、彎月、螢火蟲與暖黃室內燈光）；可互動物件與背景像素鎖定（點天空換光線、撥窗簾微風與花瓣、點茶杯冒熱氣、點書堆直達作品集、點黃金葛驚起小飛蛾），另附前景竹製羽毛 **逗貓棒** 與低調呼嚕／鳥鳴／瓷杯／銅鈴合成音效（[sound.js](src/home/sound.js)，預設靜音）。
+- **訪客熟悉度與鍵盤彩蛋**（[main.js](src/main.js)、[commands.js](src/home/commands.js)）：保留離線意圖解析與未來 Gemini 代理擴充接口（無文字輸入框、無金鑰）；本機 `localStorage` 記錄來訪與親密度；支援快捷鍵（`1`–`4`、`D`、`M`、方向鍵、`Esc`）與鍵盤盲打 `tata` 彩蛋；移除舊 `0–4.webp` 並將紙箱怪 favicon 全面更換為手繪 TATA 圖示（[pao.svg](public/pao-assets/pao.svg)）。
+- **本機驗證**：`pnpm run lint --no-fix` 0 錯誤、4 組測試套件 9/9 通過、`pnpm run build` 成功（`dist/` 已排除 `TATA_*.jpg` 與 `0–4.webp`）；Playwright 涵蓋 9 種視窗尺寸、動畫中段接縫、手機觸控模擬、鍵盤操作、音效開關與減少動態模式皆通過。
 
 ## 之後怎麼改首頁
 
@@ -35,7 +38,7 @@ pnpm.cmd run build
 
 - 名稱、自介、作品集連結及分享資料見 [HTML 樣板](public/index.html)。內容在建置時輸出，關閉 JavaScript 仍可閱讀及操作。
 - 社群 URL、標籤和 SVG 路徑集中在 [socials.json](src/data/socials.json)。空白 `url` 在建置時略過。六個 SVG 使用 [Pixelarticons 2.4.2](https://github.com/halfmage/pixelarticons/releases/tag/v2.4.2) 的 `users`、`camera`、`code`、`headphone`、`phone`、`mail`，部署產物附 [MIT 授權和著作權通知](public/pao-assets/pixelarticons-license.txt)。
-- 配色、字體與版面見 [home.css](src/assets/styles/home.css)。[插畫、字體與分享圖](public/pao-assets/tata/) 使用 tata.webp 與 window.webp。0–4 為舊版備存。保留 OFL.txt。原始 JPG 不納入 Git 與 dist。
+- 配色、字體與版面見 [home.css](src/assets/styles/home.css)。[插畫、字體與分享圖](public/pao-assets/tata/) 使用 `window.webp`、`tata.webp` 與 6 張去背動作圖層（`body`、`tail`、`paw`、`head`、`ear-l`、`ear-r`），以及 `share.jpg`。保留 `OFL.txt`。原始 JPG 不納入 Git 與 `dist/`。
 
 ## 怎麼發布與確認成功
 

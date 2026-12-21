@@ -1,21 +1,30 @@
+// Offline intent parser for TATA interactions.
+// Preserves an injectable server-side Gemini proxy hook without requiring API keys or network calls.
+
 const intents = [
-  [/晚安|睡[覺觉吧囉啦一下了]|去睡|想睡|休息|趴下|sleep|nap/, "sleep"],
-  [/起床|別睡|不要睡|醒|早安|wake/, "wake"],
+  [/晚安|午睡|睡[覺觉吧囉啦一下了]|去睡|想睡|休息|趴下|sleep|nap/, "sleep"],
+  [/起床|叫醒|別睡|不要睡|醒|早安|wake/, "wake"],
+  [/逗貓|逗猫|羽毛|玩具|一起玩|玩一下|追|play|wand|feather/, "play"],
   [/握[手爪]|手手|擊掌|拍手|伸手|給我手|high five|paw/, "paw"],
+  [/下巴|撓下巴|摸下巴|踩踩|踏踏|chin|knead/, "chin"],
+  [/鼻[子頭]|點鼻|boop|nose/, "boop"],
   [/尾[巴吧]|搖尾|甩尾|摇尾|tail/, "tail"],
   [/耳朵|動耳|ear/, "ear"],
   [/眨|瞇|闭眼|閉眼|blink/, "blink"],
   [/喵|叫一|說話|打招呼|你好|哈囉|嗨|hello|meow/, "meow"],
-  [/呼嚕|摸|撸|嚕貓|乖|好棒|purr/, "pet"],
+  [/呼嚕|摸|撸|嚕貓|乖|好棒|背|purr|pet/, "pet"],
   [
-    /蹭|抱|親|过来|過來|撒嬌|愛你|想你|陪|難過|不開心|累了|傷心|孤單|好累|hug|cuddle/,
+    /蹭|抱|親|过来|過來|撒嬌|愛你|想你|陪|難過|不開心|累了|傷心|孤單|好累|hug|cuddle|rub/,
     "rub",
   ],
   [/看我|抬頭|找我|tata|塔塔|look/, "look"],
   [/停|安靜|等一下|stop/, "stop"],
 ];
+
 const allowed = new Set(intents.map(([, action]) => action));
+
 export function interpret(text, previous) {
+  if (!text || typeof text !== "string") return [];
   const plan = [];
   const clauses = text
     .toLowerCase()
@@ -39,12 +48,14 @@ export function interpret(text, previous) {
       : intents.find(([pattern]) => pattern.test(phrase))?.[1];
     if (action) plan.push(action);
   }
-  if (!plan.length && /^(tata|塔塔)[！!？?~\s]*$/i.test(text))
+  if (!plan.length && /^(tata|塔塔)[！!？?~\s]*$/i.test(text)) {
     plan.push("look");
+  }
   return plan.slice(0, 5);
 }
+
 // Future Gemini adapter: inject a server-side proxy client returning action names.
-// With no adapter, all text stays in this page.
+// With no adapter, everything runs strictly offline in the browser.
 export async function understand(text, previous, gemini) {
   const actions = interpret(text, previous);
   if (actions.length || !gemini) return actions;

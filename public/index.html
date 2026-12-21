@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Pao ｜ 阿保</title>
-    <meta name="description" content="阿保 / Pao。認真做事，認真怪。作品集，或到其他地方找我。" />
-    <meta name="theme-color" content="#fff3de" />
+    <meta name="description" content="阿保 / Pao。認真做事，認真怪。作品集，或坐在窗邊陪 TATA 待一下。" />
+    <meta name="theme-color" content="#f5ebd8" />
     <link rel="canonical" href="https://chihpao.com/" />
     <meta property="og:title" content="Pao ｜ 阿保" />
     <meta property="og:description" content="認真做事，認真怪。" />
@@ -17,51 +17,168 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="阿保 Pao 和交疊著白腳掌的 TATA。" />
+    <meta property="og:image:alt" content="窗邊曬著陽光的 TATA，以及阿保 / Pao 的個人首頁。" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/pao-assets/favicon-16x16.png?v=2" sizes="16x16" type="image/png" />
-    <link rel="icon" href="/pao-assets/favicon-32x32.png?v=2" sizes="32x32" type="image/png" />
-    <link rel="icon" href="/pao-assets/pao.svg?v=2" sizes="any" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/pao-assets/apple-touch-icon.png?v=2" />
-    <link rel="manifest" href="/pao-assets/site.webmanifest" />
-
+    <link rel="icon" href="/pao-assets/favicon-16x16.png?v=3" sizes="16x16" type="image/png" />
+    <link rel="icon" href="/pao-assets/favicon-32x32.png?v=3" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/pao-assets/pao.svg?v=3" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/pao-assets/apple-touch-icon.png?v=3" />
+    <link rel="manifest" href="/pao-assets/site.webmanifest?v=3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap"
+    />
     <link rel="stylesheet" href="/pao-assets/tata/font.css" />
+    <link rel="preload" as="image" href="/pao-assets/tata/window.webp" />
     <link rel="preload" as="image" href="/pao-assets/tata/tata.webp" />
   </head>
   <body>
-    <div class="home">
-      <img class="room" alt="" src="/pao-assets/tata/window.webp" fetchpriority="high">
-      <header>
-        <div class="brand ts-title">
-          <svg viewBox="0 0 50 44" aria-hidden="true"><path d="M6 21Q4 12 7 4L18 12Q24 10 30 12L41 4Q44 13 42 21C54 46 -4 46 6 21Z M13 24q3 -4 6 0M30 23l5 1M22 28q2 4 5 0M2 27l7 1M40 29l8 -2"/></svg>
-          Pao &amp; TATA
-        </div>
-        <button id="sound" aria-pressed="false" aria-label="呼嚕音效" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5 -4v14l-5 -4H3Z"/><path class="off" d="M16 10l5 5m0 -5l-5 5"/><path class="on" d="M16 9q3 3 0 6m3 -9q6 6 0 12"/></svg>
-          <span>開啟聲音</span>
-        </button>
-      <a class="ts-button" href="https://chihpao.com/portfolio/">作品集 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7 -7 7 7 -7 7"/></svg></a></header>
-      <main>
-        <h1>阿保 <svg viewBox="0 0 156 100" role="img" aria-label="Pao"><path d="M9 45C31 2 105 2 73 35Q53 54 28 54M45 22Q36 40 15 86M91 50C83 39 59 59 62 71Q66 82 94 48Q76 85 108 60M121 44C102 51 102 80 117 68C139 48 122 37 118 50Q123 66 151 45M43 90Q87 79 139 81"/></svg></h1>
-        <p>認真做事，認真怪。</p>
+    <div class="stage" data-mood="afternoon">
+      <img
+        class="window-bg"
+        src="/pao-assets/tata/window.webp"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+      />
+      <canvas id="atmosphere" class="atmosphere" aria-hidden="true"></canvas>
 
+      <!-- Pixel-locked interactive window studio props -->
+      <div class="hotspots" aria-label="窗邊物件互動">
+        <button
+          type="button"
+          class="hotspot"
+          data-hotspot="sky"
+          aria-label="切換窗外天色與光線"
+          title="點天空切換清晨／午後／黃昏／夜晚"
+        ></button>
+        <button
+          type="button"
+          class="hotspot"
+          data-hotspot="curtainL"
+          aria-label="撥動左側窗簾帶來微風"
+          title="微風吹過窗簾"
+        ></button>
+        <button
+          type="button"
+          class="hotspot"
+          data-hotspot="curtainR"
+          aria-label="撥動右側窗簾帶來微風"
+          title="微風吹過窗簾"
+        ></button>
+        <button
+          type="button"
+          class="hotspot"
+          data-hotspot="teacup"
+          aria-label="輕碰茶杯讓熱氣飄散"
+          title="熱茶冒煙"
+        ></button>
+        <a
+          class="hotspot hotspot-books"
+          data-hotspot="books"
+          href="https://chihpao.com/portfolio/"
+          aria-label="翻開阿保的作品集"
+          title="翻開阿保的作品集"
+        >
+          <span class="book-hint">作品集 ↗</span>
+        </a>
+        <button
+          type="button"
+          class="hotspot"
+          data-hotspot="pothos"
+          aria-label="輕碰黃金葛驚起小飛蛾"
+          title="輕碰黃金葛"
+        ></button>
+      </div>
+
+      <header class="topbar">
+        <a class="brand ts-title" href="/" aria-label="Pao & TATA 首頁">
+          <img src="/pao-assets/pao.svg?v=3" alt="" width="34" height="34" />
+          <span>Pao</span>
+        </a>
+        <div class="topbar-actions">
+          <button
+            id="mood"
+            class="icon-pill"
+            type="button"
+            aria-label="切換窗外光線"
+            hidden
+          >
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+            </svg>
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" />
+            </svg>
+          </button>
+          <button
+            id="sound"
+            class="icon-pill sound-pill"
+            type="button"
+            aria-pressed="false"
+            aria-label="開啟音效"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3Z" />
+              <path class="off" d="M16 10l5 5m0-5-5 5" />
+              <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12" />
+            </svg>
+            <span>開啟音效</span>
+          </button>
+          <a class="portfolio-cta" href="https://chihpao.com/portfolio/">
+            <span>作品集</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16m-6-6 6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <main class="hero">
+        <h1>
+          <span class="name-zh">阿保</span>
+          <svg class="name-en" viewBox="0 0 156 100" role="img" aria-label="Pao">
+            <path
+              d="M9 45C31 2 105 2 73 35Q53 54 28 54M45 22Q36 40 15 86M91 50C83 39 59 59 62 71Q66 82 94 48Q76 85 108 60M121 44C102 51 102 80 117 68C139 48 122 37 118 50Q123 66 151 45M43 90Q87 79 139 81"
+            />
+          </svg>
+        </h1>
+        <p class="tagline">認真做事，認真怪。</p>
       </main>
-      <section class="companion" aria-label="陪 TATA 玩">
-        <button id="cat" aria-label="摸摸 TATA" type="button">
-          <img id="painting" src="/pao-assets/tata/tata.webp" alt="TATA 瞇著一隻眼，白腳掌交疊在一起" fetchpriority="high">
-          <canvas width="1448" height="1086" aria-hidden="true"></canvas>
+
+      <section class="companion" aria-label="窗邊的 TATA">
+        <button id="cat" type="button" aria-label="摸摸 TATA，也可以拖曳撫摸或按鍵盤方向鍵引導眼神">
+          <img
+            id="painting"
+            src="/pao-assets/tata/tata.webp"
+            alt="TATA 蜷臥在暖陽窗台軟墊上，交疊著白腳掌並溫柔瞇著一隻眼。"
+            fetchpriority="high"
+          />
+          <canvas id="tata-canvas" width="1448" height="1086" aria-hidden="true"></canvas>
         </button>
-        <div class="answer"><span role="status">摸摸 TATA</span><svg aria-hidden="true" viewBox="0 0 88 50"><path d="M3 9Q23 52 81 17M68 15l14 1 -6 13"/></svg></div>
-        <div class="tricks" hidden>
-          <button><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 23Q16 5 25 23Q28 31 16 27Q3 32 7 23Z M3 14a2.5 3.5 0 1 0 5 0a2.5 3.5 0 1 0 -5 0 M10 8a2.5 3.5 0 1 0 5 0a2.5 3.5 0 1 0 -5 0 M18 8a2.5 3.5 0 1 0 5 0a2.5 3.5 0 1 0 -5 0 M25 14a2.5 3.5 0 1 0 5 0a2.5 3.5 0 1 0 -5 0"/></svg><span>握手</span></button><button><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 28C-11 10 9 -3 16 10C23 -3 43 10 16 28Z"/></svg><span>蹭蹭</span></button><button><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 26C28 30 10 8 22 4C32 1 32 13 26 12C20 11 33 32 5 26ZM19 7l6 4M17 15l8 2M17 21l7 1"/></svg><span>甩尾巴</span></button><button><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M15 3A13 13 0 1 0 29 20Q11 22 15 3ZM23 4v9m-4 -5h8"/></svg><span>睡覺</span></button>
+        <div class="whisper" role="status" aria-live="polite">
+          <span></span>
         </div>
       </section>
-      <footer>
+
+      <canvas id="toy-layer" class="toy-layer" aria-hidden="true"></canvas>
+
+      <footer class="sill">
         <% if (socials.length) { %>
         <nav class="socials" aria-label="社群與聯絡">
           <% for (const social of socials) { %>
-          <a href="<%- social.url %>" aria-label="<%- social.label %>" title="<%- social.label %>" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <a
+            href="<%- social.url %>"
+            aria-label="<%- social.label %>"
+            title="<%- social.label %>"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
               <% for (const data of social.paths) { %>
               <path d="<%- data %>" />
               <% } %>
@@ -70,6 +187,37 @@
           <% } %>
         </nav>
         <% } %>
+
+        <div class="dock" aria-label="陪 TATA 玩" hidden>
+          <button id="btn-play" type="button" aria-pressed="false" data-intent="逗貓棒">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20 15 9M15 9c2-5 6-5 6-2s-1 4-6 2ZM15 9c-1-3-4-4-5-2s2 4 5 2Z" />
+            </svg>
+            <span>逗貓棒</span>
+          </button>
+          <button id="btn-paw" type="button" data-intent="握手">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.5 16.5C6.5 12 17.5 12 17.5 16.5C17.5 20 6.5 20 6.5 16.5Z" />
+              <circle cx="5.2" cy="11" r="1.7" />
+              <circle cx="9.6" cy="7.2" r="1.7" />
+              <circle cx="14.6" cy="7.2" r="1.7" />
+              <circle cx="18.8" cy="11" r="1.7" />
+            </svg>
+            <span>握手</span>
+          </button>
+          <button id="btn-rub" type="button" data-intent="蹭蹭">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20s-7-4.4-7-9.6A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7 2.9C19 15.6 12 20 12 20Z" />
+            </svg>
+            <span>蹭蹭</span>
+          </button>
+          <button id="btn-nap" type="button" aria-pressed="false" data-intent="睡覺">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7 7 0 1 0 9.5 9.5Z" />
+            </svg>
+            <span>午睡</span>
+          </button>
+        </div>
       </footer>
     </div>
   </body>
