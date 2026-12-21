@@ -192,8 +192,20 @@ export function mountPaperBoxScene(container, onUnavailable) {
     rectangleGeometry([[-0.48, -0.78, 0.76, 0.1, 0.67, "ink"]], colors),
     material
   );
+  const smile = new Mesh(
+    rectangleGeometry(
+      [
+        [-0.53, -0.69, 0.17, 0.17, 0.673, "ink"],
+        [-0.36, -0.86, 0.63, 0.17, 0.673, "ink"],
+        [0.27, -0.69, 0.17, 0.17, 0.673, "ink"],
+      ],
+      colors
+    ),
+    material
+  );
+  smile.visible = false;
   eyes.add(whites, pupils);
-  character.add(body, flap, eyes, mouth);
+  character.add(body, flap, eyes, mouth, smile);
   world.add(character);
 
   const portrait = window.matchMedia(
@@ -209,7 +221,10 @@ export function mountPaperBoxScene(container, onUnavailable) {
   let lastDraw = 0;
   let nextDraw = 0;
   let seconds = 0;
-  let parcelSignalAt = -1;
+  let greetingAt = -Infinity;
+  let parcelMood = 0;
+  let parcelFocused = false;
+  let parcelHovered = false;
   let hasSize = false;
   let drawingWidth = 0;
   let drawingHeight = 0;
@@ -221,6 +236,11 @@ export function mountPaperBoxScene(container, onUnavailable) {
   let followingMouse = false;
   let neutralTilt;
   let turnRate = 0;
+  let eyeTargetX = 0;
+  let eyeTargetY = 0;
+  let dragPointer;
+  let dragOrigin;
+  let dragged = false;
   const home = container.parentElement;
   const inputEvents = new AbortController();
   const options = { signal: inputEvents.signal };
@@ -229,31 +249,49 @@ export function mountPaperBoxScene(container, onUnavailable) {
   function draw(elapsed = 0) {
     targetYaw += turnRate * elapsed;
     const smoothing = 1 - Math.exp(-elapsed * 11);
-    yaw += (targetYaw - yaw) * smoothing;
-    pitch += (targetPitch - pitch) * smoothing;
+    parcelMood +=
+      (Number(parcelFocused || parcelHovered) - parcelMood) * smoothing;
 
     const phase = (seconds % 9) / 9;
-    const sway = Math.sin(phase * Math.PI * 2);
-    const bob = Math.sin(phase * Math.PI * 4);
-    const parcelElapsed = seconds - parcelSignalAt;
-    const parcelSignal =
-      parcelElapsed < 0.8 ? Math.sin((parcelElapsed / 0.8) * Math.PI) : 0;
-    const surprise = Math.max(gesture(phase, 0.2, 0.49), parcelSignal * 0.82);
+    const sway = Math.sin(phase * FULL_TURN);
+    const bob = Math.sin(phase * FULL_TURN * 2);
+    const greetingTime = Math.min(1, (seconds - greetingAt) / 1.65);
+    const greeting = gesture(greetingTime, 0, 1);
+    const surprise = Math.max(gesture(phase, 0.2, 0.49) * 0.55, parcelMood);
     const glance = gesture(phase, 0.28, 0.65);
     const blink = gesture(phase, 0.7, 0.744);
+    const response = Math.max(greeting, parcelMood * 0.8);
+    const front = Math.round(yaw / FULL_TURN) * FULL_TURN;
+    const desiredYaw = targetYaw + (front - targetYaw) * response;
+    yaw += (desiredYaw - yaw) * smoothing;
+    pitch += (targetPitch * (1 - response) - pitch) * smoothing;
+    const wave = greeting * Math.sin(greetingTime * FULL_TURN * 2.5);
+    const hop = greeting * 0.46 - gesture(greetingTime, 0, 0.18) * 0.15;
+    const lift = bob * 0.1 + surprise * 0.12 + hop;
 
-    character.position.y = bob * 0.1 + surprise * 0.15;
+    character.position.y = lift;
+    character.scale.set(1 - greeting * 0.025, 1 + greeting * 0.035, 1);
     character.rotation.set(
-      pitch + 0.04 + sway * 0.07 - surprise * 0.12,
-      yaw - 0.2 + sway * 0.11 - glance * 0.12,
-      -0.035 + sway * 0.035 + surprise * 0.13,
+      pitch + 0.04 + sway * 0.07 - surprise * 0.12 - greeting * 0.11,
+      yaw - 0.2 + sway * 0.11 - glance * 0.12 + greeting * 0.1,
+      -0.035 + sway * 0.035 + surprise * 0.1 + wave * 0.12,
       "YXZ"
     );
-    flap.rotation.y = 0.22 - surprise * 1.46;
-    flap.rotation.z = sway * 0.07 - surprise * 0.24;
-    pupils.position.x = glance * 0.17 - 0.055;
-    eyes.scale.y = 1 - blink * 0.94;
+    flap.rotation.y = 0.22 - Math.max(surprise, greeting) * 1.46;
+    flap.rotation.z = sway * 0.07 - surprise * 0.24 + wave * 0.62;
+    const desiredEyeX = (eyeTargetX + glance * 0.1) * (1 - greeting);
+    pupils.position.x += (desiredEyeX - pupils.position.x) * smoothing;
+    pupils.position.y +=
+      (eyeTargetY * (1 - greeting) - pupils.position.y) * smoothing;
+    eyes.scale.y = 1 - blink * 0.94 * (1 - response) + response * 0.08;
     mouth.scale.x = 1 - glance * 0.34;
+    smile.visible = response > 0.28;
+    mouth.visible = !smile.visible;
+    container.style.setProperty("--shadow-scale", (1 + lift * 0.4).toFixed(3));
+    container.style.setProperty(
+      "--shadow-opacity",
+      (0.75 - lift * 0.3).toFixed(3)
+    );
     renderer.render(world, camera);
     container.dataset.scene = "ready";
   }
@@ -336,7 +374,8 @@ export function mountPaperBoxScene(container, onUnavailable) {
   }
 
   function followMouse(event) {
-    if (!active || event.pointerType !== "mouse") return;
+    if (!active || dragPointer !== undefined || event.pointerType !== "mouse")
+      return;
     const { left, top, width, height } = home.getBoundingClientRect();
     const pointerYaw = ((event.clientX - left) / width - 0.5) * FULL_TURN;
     if (!followingMouse) {
@@ -346,6 +385,8 @@ export function mountPaperBoxScene(container, onUnavailable) {
     turnRate = 0;
     targetYaw = mouseTurn + pointerYaw;
     targetPitch = ((event.clientY - top) / height - 0.5) * 0.45;
+    eyeTargetX = ((event.clientX - left) / width - 0.5) * 0.25;
+    eyeTargetY = (0.5 - (event.clientY - top) / height) * 0.14;
   }
 
   function resetMouse(event) {
@@ -353,11 +394,13 @@ export function mountPaperBoxScene(container, onUnavailable) {
     followingMouse = false;
     targetYaw = Math.round(yaw / FULL_TURN) * FULL_TURN;
     targetPitch = 0;
+    eyeTargetX = 0;
+    eyeTargetY = 0;
     neutralTilt = undefined;
   }
 
   function followTilt({ beta, gamma }) {
-    if (!active || followingMouse) return;
+    if (!active || followingMouse || dragPointer !== undefined) return;
     if (!Number.isFinite(beta) || !Number.isFinite(gamma)) {
       turnRate = 0;
       targetPitch = 0;
@@ -425,13 +468,81 @@ export function mountPaperBoxScene(container, onUnavailable) {
   }
 
   const parcelLink = home.querySelector(".portfolio-link");
-  const cueParcel = () => {
-    if (active && seconds - parcelSignalAt > 0.4) parcelSignalAt = seconds;
+  const helloButton = home.querySelector("[data-hello]");
+
+  const setParcelHover = (event) => {
+    if (event.pointerType === "mouse")
+      parcelHovered = event.type === "pointerenter";
   };
-  parcelLink?.addEventListener("pointerenter", cueParcel, options);
-  parcelLink?.addEventListener("focus", cueParcel, options);
-  parcelLink?.addEventListener("pointerdown", cueParcel, options);
-  home.addEventListener("pao:hello", cueParcel, options);
+  parcelLink?.addEventListener("pointerenter", setParcelHover, options);
+  parcelLink?.addEventListener("pointerleave", setParcelHover, options);
+  parcelLink?.addEventListener(
+    "focus",
+    () => {
+      parcelFocused = true;
+    },
+    options
+  );
+  parcelLink?.addEventListener(
+    "blur",
+    () => {
+      parcelFocused = false;
+    },
+    options
+  );
+  home.addEventListener(
+    "pao:hello",
+    () => {
+      greetingAt = seconds;
+    },
+    options
+  );
+
+  function startDrag(event) {
+    if (!active || !event.isPrimary || event.button !== 0) return;
+    dragged = false;
+    dragPointer = event.pointerId;
+    dragOrigin = { x: event.clientX, y: event.clientY, yaw, pitch };
+    helloButton.setPointerCapture(event.pointerId);
+  }
+
+  function moveDrag(event) {
+    if (event.pointerId !== dragPointer) return;
+    const dx = event.clientX - dragOrigin.x;
+    const dy = event.clientY - dragOrigin.y;
+    if (Math.hypot(dx, dy) < 8 && !dragged) return;
+    dragged = true;
+    container.setAttribute("data-dragging", "");
+    turnRate = 0;
+    followingMouse = false;
+    targetYaw = dragOrigin.yaw + (dx / 190) * FULL_TURN;
+    targetPitch = Math.max(-0.55, Math.min(0.55, dragOrigin.pitch + dy / 260));
+  }
+
+  function finishDrag(event) {
+    if (event.pointerId !== dragPointer) return;
+    dragPointer = undefined;
+    container.removeAttribute("data-dragging");
+    neutralTilt = undefined;
+    if (dragged) targetPitch = 0;
+  }
+
+  helloButton?.addEventListener("pointerdown", startDrag, options);
+  helloButton?.addEventListener("pointermove", moveDrag, options);
+  helloButton?.addEventListener("pointerup", finishDrag, options);
+  helloButton?.addEventListener("pointercancel", finishDrag, options);
+  helloButton?.addEventListener("lostpointercapture", finishDrag, options);
+  helloButton?.addEventListener(
+    "click",
+    (event) => {
+      if (dragged && event.detail !== 0) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+      dragged = false;
+    },
+    { ...options, capture: true }
+  );
   home.addEventListener("pointermove", followMouse, options);
   home.addEventListener("pointerleave", resetMouse, options);
   enableTilt();
@@ -450,7 +561,7 @@ export function mountPaperBoxScene(container, onUnavailable) {
     permissionButton?.remove();
     resizeObserver.disconnect();
     canvas.removeEventListener("webglcontextlost", handleContextLost);
-    for (const mesh of [body, flap, whites, pupils, mouth]) {
+    for (const mesh of [body, flap, whites, pupils, mouth, smile]) {
       mesh.geometry.dispose();
     }
     material.dispose();

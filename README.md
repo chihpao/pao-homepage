@@ -40,6 +40,15 @@ pnpm.cmd run build
 
 目前發布方式是 GitHub 建置後直接上傳成品，Cloudflare Pages 接收檔案。工作流程見 [publish-home.yml](.github/workflows/publish-home.yml)。GitHub repo 已設定 `PAO_PAGES_API_TOKEN` 和 `PAO_CLOUDFLARE_ACCOUNT_ID`。平常改首頁沿用這兩筆 **Actions Secrets**。 [GitHub Secrets 設定](https://github.com/chihpao/pao-linktree/settings/secrets/actions)
 
+## 2026-12-22 Taste Skill 首頁動效候選
+
+本機候選分支 `design/taste-motion-20261222`，以正式首頁 `6ca37da` 為基底，待本人預覽確認。保留阿保／Pao、深炭色與橘色紙箱怪、作品集主按鈕及六個社群連結。
+
+- [場景](src/home/paper-box-scene.js)：滑鼠追視、直接拖曳紙箱怪旋轉、點擊或鍵盤招呼時跳起微笑與揮手。作品集按鈕聚焦／懸停時表情連動。手機可直接拖曳，沿用既有選用傾斜控制。
+- [樣式](src/assets/styles/home.css)：暖光背景、浮動投影、依序進場、作品集按鈕按壓和社群圖示回饋；保留減少動態、無 WebGL 及無 JavaScript 靜態入口。
+- 驗證：Taste Skill 本機瀏覽器檢查 1440、390、1024、768、320px，桌機及手機模擬招呼步驟各 2/2 通過。另以背景 Chromium 測試實際滑鼠／觸控拖曳、拖曳不誤觸招呼、Tab／Enter、320px 減少動態與無橫向溢出；既有 5 筆單元測試、lint 與 build 通過。手機實機未驗。
+- 本機預覽：建置後在 `dist/` 執行 `python -m http.server 4361 --bind 127.0.0.1`，開啟 [互動候選](http://127.0.0.1:4361/)。
+
 ## 2026-12-09 維護紀錄
 
 ### 紙盒怪與手機傾斜控制

@@ -27,7 +27,7 @@ if (helloButton && helloAnswer) {
     helloTimer = window.setTimeout(() => {
       delete home.dataset.hello;
       helloAnswer.textContent = "";
-    }, 1350);
+    }, 3000);
   });
 }
 
@@ -57,6 +57,9 @@ function syncMotion() {
     document.visibilityState === "visible";
 
   home.toggleAttribute("data-motion", moving);
+  if (moving && !home.hasAttribute("data-entered")) {
+    home.setAttribute("data-entered", "");
+  }
 
   if (scene) {
     scene.setActive(moving);
