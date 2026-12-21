@@ -4,9 +4,9 @@
 
 ## 2026-12-22｜TATA 本機預覽
 
-分支 design/tata-home-20261222。尚未發布，請勿推送 main。原紙箱模組已停用。五個圖示切換場景，點星號探索物件、點空白處呼喚 TATA、連摸三次切換姿勢。按 Tab 選取貓咪後可用 Enter 或空白鍵。音效預設關閉，開啟後以 Web Audio 合成。閒置 90 秒窩進被子，減少動態模式停用自動換景及動畫。
+分支 design/tata-home-20261222 目前僅本機。取代舊五幕版，首頁以單張 1＋4 混合插畫及窗景組成。桌機點擊、手機觸摸或 Tab 選取後按 Enter／空白鍵。下方可握手、蹭蹭、甩尾與睡覺／起床。音效預設關閉。
 
-本機通過 lint、5 項單元測試、build 及 Chrome 桌機與模擬觸控檢查。發布前另做手機實機檢查。下方歷史紀錄保留當時正式版本。
+[動作與圖層](src/home/tata.js) 使用 1448×1086 座標，換圖需同步校正遮罩。互動由 [入口](src/main.js) 控制。[指令](src/home/commands.js) 只處理本機動作，保留未注入的 Gemini 接口，無文字框、無金鑰。四種尺寸 Chrome 測試、lint、5 個既有單測及建置已過，仍需動作逐格覆驗與手機實機檢查。
 
 ## 之後怎麼改首頁
 
@@ -35,7 +35,7 @@ pnpm.cmd run build
 
 - 名稱、自介、作品集連結及分享資料見 [HTML 樣板](public/index.html)。內容在建置時輸出，關閉 JavaScript 仍可閱讀及操作。
 - 社群 URL、標籤和 SVG 路徑集中在 [socials.json](src/data/socials.json)。空白 `url` 在建置時略過。六個 SVG 使用 [Pixelarticons 2.4.2](https://github.com/halfmage/pixelarticons/releases/tag/v2.4.2) 的 `users`、`camera`、`code`、`headphone`、`phone`、`mail`，部署產物附 [MIT 授權和著作權通知](public/pao-assets/pixelarticons-license.txt)。
-- 配色、字體與版面見 [home.css](src/assets/styles/home.css)。[插畫、字體與分享圖](public/pao-assets/tata/) 使用 0–4 對應原照編號。首幕載入 4，其他插畫按需載入。保留 OFL.txt。原始 JPG 不納入 Git 與 dist。
+- 配色、字體與版面見 [home.css](src/assets/styles/home.css)。[插畫、字體與分享圖](public/pao-assets/tata/) 使用 tata.webp 與 window.webp。0–4 為舊版備存。保留 OFL.txt。原始 JPG 不納入 Git 與 dist。
 
 ## 怎麼發布與確認成功
 
