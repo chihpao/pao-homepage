@@ -1,11 +1,11 @@
 # AGENTS.md — pao-linktree
 
-> 繼承上層 [../AGENTS.md](../AGENTS.md) 的繁體中文、誠實與安全原則；本檔補充本專案專屬邊界。
+> 繼承上層 [../../AGENTS.md](../../AGENTS.md) 的繁體中文、誠實與安全原則；本檔補充本專案專屬邊界。
 
 ## 專案快照
 - 名稱：pao-linktree（個人連結頁）
 - 技術棧：Vue 3（Vue CLI `@vue/cli-service`）、Vue Router、Vuex、GSAP、FontAwesome、Sass
-- 部署與狀態：Netlify 部署（`netlify.toml` 設定 Node `22.12.0`、`pnpm run build`、輸出 `dist/`，含 SPA redirect）；`../PROJECTS.md` 標記為暫留維護來源
+- 部署與狀態：Netlify 部署（`netlify.toml` 設定 Node `22.12.0`、`pnpm run build`、輸出 `dist/`，含 SPA redirect）；`../../../PROJECTS.md` 標記為暫留維護來源
 
 ## 核心目錄與入口
 - `src/`：頁面、連結卡片元件、樣式與狀態管理
@@ -28,4 +28,4 @@ pnpm run lint        # vue-cli-service lint
 - **嚴禁暴露環境秘密**：本目錄含 `.env`，絕不輸出或提交任何憑證內容。
 
 ## 上層同步提醒
-- 若調整主視覺、連結內容或決定封存，同步更新 `../PROJECTS.md` 與 `../README.md`。
+- 若調整主視覺、連結內容或決定封存，同步更新 `../../../PROJECTS.md` 與 `../../../README.md`。
