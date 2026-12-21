@@ -1,10 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="5" fill="#23201d"/>
-  <path fill="#ad7c5c" d="M3 9l7-5h14l4 4-4 4z"/>
-  <path fill="#986447" d="M3 9l21 3v16H3z"/>
-  <path fill="#644237" d="M24 12l4-4v18l-4 2z"/>
-  <path fill="#7d513e" d="M3 9l8 1-5 5-3 5z"/>
-  <path fill="#ff805b" d="M24 14l6-4v8l-6 4z"/>
-  <path fill="#fff4d9" d="M6 14h8v8H6zm11 2h5v6h-5z"/>
-  <path fill="#1b1817" d="M9 16h3v4H9zm10 2h2v3h-2zm-8 6h8v2h-8z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="16" fill="#faf2e3"/>
+  <!-- Soft warm peach cheek blush patch (TATA's signature orange-tabby right cheek) -->
+  <path d="M33 22 C45 21 53 29 52 40 C51 47 45 50 38 50 C34 45 33 34 33 22Z" fill="#f0b072" opacity="0.72"/>
+  <!-- Cute pink inner ears -->
+  <path d="M16 25 L14 11 L24 19Z" fill="#edc0a8"/>
+  <path d="M48 25 L50 11 L40 19Z" fill="#edc0a8"/>
+  <!-- Hand-inked espresso tabby forehead stripes -->
+  <path d="M32 20 L31.5 27 M27 21.5 L28 26.5 M37 21.5 L36 26.5" stroke="#5b3d28" stroke-width="2" stroke-linecap="round"/>
+  <!-- TATA's soft cat head outline -->
+  <path d="M15 29 C11 22 10 12 13 9 C16 6 23 13 27 18 C30 17 34 17 37 18 C41 13 48 6 51 9 C54 12 53 22 49 29 C54 37 52 48 42 52 C36 54 28 54 22 52 C12 48 10 37 15 29Z" fill="none" stroke="#3d281a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- White muzzle softness -->
+  <ellipse cx="32" cy="43" rx="10" ry="7" fill="#fffaf2" opacity="0.88"/>
+  <!-- Signature left olive-amber eye -->
+  <path d="M20 33.5 Q24.5 31 28.5 34.5 Q24.5 38 20 33.5Z" fill="#a28f4d" stroke="#3d281a" stroke-width="1.8" stroke-linejoin="round"/>
+  <ellipse cx="24.5" cy="34.4" rx="1.4" ry="1.9" fill="#2c1b0e"/>
+  <circle cx="25.2" cy="33.5" r="0.65" fill="#fffaf0"/>
+  <!-- Signature soft winking right eye -->
+  <path d="M36 35 Q40.5 32.5 44.5 34" fill="none" stroke="#3d281a" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Signature charcoal spot beside pink nose -->
+  <ellipse cx="29.4" cy="39.3" rx="1.45" ry="1.7" fill="#463327"/>
+  <!-- Pink triangle nose -->
+  <path d="M30.5 40.5 Q32 39.8 33.5 40.5 L32 42.4Z" fill="#df9188" stroke="#3d281a" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Gentle smile -->
+  <path d="M28 43.8 Q30 45.8 32 43.2 Q34 45.8 36 43.8" fill="none" stroke="#3d281a" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Delicate whiskers -->
+  <path d="M13 38 L6 37 M13 42 L6 43.5 M51 38 L58 37 M51 42 L58 43.5" stroke="#5b3d28" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
 </svg>
