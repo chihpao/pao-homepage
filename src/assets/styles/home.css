@@ -214,29 +214,6 @@ h1 {
   mask-image: linear-gradient(to right, transparent, #000 20%);
 }
 
-.scene-permission {
-  position: absolute;
-  inset-block-start: max(5rem, calc(env(safe-area-inset-top) + 3rem));
-  inset-inline-end: max(var(--gutter), env(safe-area-inset-right));
-  z-index: 2;
-  min-block-size: 44px;
-  padding-inline: 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  color: var(--quiet-paper);
-  background: var(--ink);
-  font: 0.8125rem/1.35 var(--font-body);
-  cursor: pointer;
-}
-
-.scene-permission:hover {
-  border-color: var(--action);
-}
-
-.home:not([data-motion]) .scene-permission {
-  display: none;
-}
-
 .scene::before {
   content: "";
   position: absolute;
@@ -331,10 +308,6 @@ h1 {
     mask-image: linear-gradient(to bottom, transparent, #000 12% 75%, transparent);
   }
 
-  .scene-permission {
-    inset-block-start: max(3.5rem, calc(env(safe-area-inset-top) + 2.5rem));
-  }
-
   .scene-still {
     inset-block-start: -12%;
     inset-inline-start: 0;
@@ -392,9 +365,6 @@ h1 {
     inset-inline-start: 46%;
   }
 
-  .scene-permission {
-    inset-block-start: max(0.625rem, env(safe-area-inset-top));
-  }
 }
 
 @media (max-width: 330px) and (orientation: portrait) {
@@ -420,8 +390,7 @@ h1 {
 }
 
 @media (forced-colors: active) {
-  .scene,
-  .scene-permission {
+  .scene {
     display: none;
   }
 

@@ -235,6 +235,7 @@ export function mountPaperBoxScene(container, onUnavailable) {
   let mouseTurn = 0;
   let followingMouse = false;
   let neutralTilt;
+  let receivedTiltData = false;
   let turnRate = 0;
   let eyeTargetX = 0;
   let eyeTargetY = 0;
@@ -244,7 +245,6 @@ export function mountPaperBoxScene(container, onUnavailable) {
   const home = container.parentElement;
   const inputEvents = new AbortController();
   const options = { signal: inputEvents.signal };
-  let permissionButton;
 
   function draw(elapsed = 0) {
     targetYaw += turnRate * elapsed;
@@ -400,6 +400,8 @@ export function mountPaperBoxScene(container, onUnavailable) {
   }
 
   function followTilt({ beta, gamma }) {
+    if (Number.isFinite(beta) && Number.isFinite(gamma))
+      receivedTiltData = true;
     if (!active || followingMouse || dragPointer !== undefined) return;
     if (!Number.isFinite(beta) || !Number.isFinite(gamma)) {
       turnRate = 0;
@@ -428,7 +430,7 @@ export function mountPaperBoxScene(container, onUnavailable) {
     targetPitch = tiltStrength(frontBack) * 0.42;
   }
 
-  function enableTilt() {
+  function enableTilt(helloButton) {
     const orientation = window.DeviceOrientationEvent;
     if (
       !window.isSecureContext ||
@@ -438,33 +440,24 @@ export function mountPaperBoxScene(container, onUnavailable) {
     )
       return;
 
-    if (typeof orientation.requestPermission !== "function") {
-      window.addEventListener("deviceorientation", followTilt, options);
-      return;
-    }
+    // Listen as soon as the scene loads, including when permission was granted
+    // on an earlier visit. Browsers with an activation requirement can prompt
+    // on the first existing character interaction.
+    window.addEventListener("deviceorientation", followTilt, options);
+    if (typeof orientation.requestPermission !== "function") return;
 
-    permissionButton = document.createElement("button");
-    permissionButton.type = "button";
-    permissionButton.className = "scene-permission";
-    permissionButton.textContent = "啟用傾斜控制";
-    permissionButton.addEventListener(
+    helloButton?.addEventListener(
       "click",
       async () => {
-        permissionButton.disabled = true;
+        if (receivedTiltData || disposed) return;
         try {
-          const permission = await orientation.requestPermission();
-          if (permission === "granted" && !disposed) {
-            window.addEventListener("deviceorientation", followTilt, options);
-          }
+          await orientation.requestPermission();
         } catch {
-          // The idle animation remains available when the browser blocks sensors.
-        } finally {
-          permissionButton.remove();
+          // Dragging and the idle animation continue when sensors are unavailable.
         }
       },
-      options
+      { ...options, once: true }
     );
-    container.after(permissionButton);
   }
 
   const parcelLink = home.querySelector(".portfolio-link");
@@ -545,7 +538,7 @@ export function mountPaperBoxScene(container, onUnavailable) {
   );
   home.addEventListener("pointermove", followMouse, options);
   home.addEventListener("pointerleave", resetMouse, options);
-  enableTilt();
+  enableTilt(helloButton);
 
   const resizeObserver = new ResizeObserver(resize);
   canvas.addEventListener("webglcontextlost", handleContextLost);
@@ -558,7 +551,6 @@ export function mountPaperBoxScene(container, onUnavailable) {
     setActive(false);
     disposed = true;
     inputEvents.abort();
-    permissionButton?.remove();
     resizeObserver.disconnect();
     canvas.removeEventListener("webglcontextlost", handleContextLost);
     for (const mesh of [body, flap, whites, pupils, mouth, smile]) {
