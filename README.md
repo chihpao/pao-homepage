@@ -42,7 +42,7 @@ pnpm.cmd run build
 
 ## 2026-12-22 Taste Skill 首頁動效候選
 
-本機候選分支 `design/taste-motion-20261222`，以正式首頁 `6ca37da` 為基底，待本人預覽確認。保留阿保／Pao、深炭色與橘色紙箱怪、作品集主按鈕及六個社群連結。
+本輪分支 `design/taste-motion-20261222` 以正式首頁 `6ca37da` 為基底，2026-12-22 本人已確認正式發布。保留阿保／Pao、深炭色與橘色紙箱怪、作品集主按鈕及六個社群連結。發布進度與結果依 [GitHub Actions](https://github.com/chihpao/pao-linktree/actions/workflows/publish-home.yml) 紀錄。
 
 - [場景](src/home/paper-box-scene.js)：滑鼠追視、直接拖曳紙箱怪旋轉、點擊或鍵盤招呼時跳起微笑與揮手。作品集按鈕聚焦／懸停時表情連動。手機載入場景即監聽傾斜資料，無網站開關。
 - [樣式](src/assets/styles/home.css)：暖光背景、浮動投影、依序進場、作品集按鈕按壓和社群圖示回饋；保留減少動態、無 WebGL 及無 JavaScript 靜態入口。
