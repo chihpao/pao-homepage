@@ -2,10 +2,16 @@
 
 主站的個人品牌首頁，於 2026-12-09 正式上線。平常從 [www.chihpao.com](https://www.chihpao.com/) 開啟，瀏覽器會轉到 [chihpao.com](https://chihpao.com/)。GitHub 的預設分支和發布分支都是 `main`。
 
+## 2026-12-22｜TATA 本機預覽
+
+分支 design/tata-home-20261222。尚未發布，請勿推送 main。原紙箱模組已停用。五個圖示切換場景，點星號探索物件、點空白處呼喚 TATA、連摸三次切換姿勢。按 Tab 選取貓咪後可用 Enter 或空白鍵。音效預設關閉，開啟後以 Web Audio 合成。閒置 90 秒窩進被子，減少動態模式停用自動換景及動畫。
+
+本機通過 lint、5 項單元測試、build 及 Chrome 桌機與模擬觸控檢查。發布前另做手機實機檢查。下方歷史紀錄保留當時正式版本。
+
 ## 之後怎麼改首頁
 
 1. 從 [首頁程式碼的 main 分支](https://github.com/chihpao/pao-linktree/tree/main) 開始。在 GitHub 上可以打開檔案、按鉛筆編輯，先存到新分支再開 Pull Request。需要同時改多個檔案或先看畫面時，可以在本機從 `main` 開分支，依下方的本機操作開預覽。
-2. 要改名字、自介、作品集按鈕的文字或連結，就改 [public/index.html](public/index.html)。要改社群或聯絡方式，就改 [src/data/socials.json](src/data/socials.json)。要改配色、字體、跑馬燈速度或手機版，就改 [home.css](src/assets/styles/home.css)。要改紙盒怪的造型或動作，就改 [paper-box-scene.js](src/home/paper-box-scene.js)。
+2. 要改名字、自介、作品集按鈕的文字或連結，就改 [public/index.html](public/index.html)。要改社群或聯絡方式，就改 [src/data/socials.json](src/data/socials.json)。要改配色、字體或手機版，就改 [home.css](src/assets/styles/home.css)。要調整 TATA 的互動、音效及觸控位置，請改 [src/main.js](src/main.js)。
 3. 確認改動後，把 Pull Request 合併到 `main`。如果直接推送到 `main`，也會開始發布。首頁改動時，順手更新這份 README 或相關說明，讓下次找得到入口。
 
 ## 本機操作
@@ -29,7 +35,7 @@ pnpm.cmd run build
 
 - 名稱、自介、作品集連結及分享資料見 [HTML 樣板](public/index.html)。內容在建置時輸出，關閉 JavaScript 仍可閱讀及操作。
 - 社群 URL、標籤和 SVG 路徑集中在 [socials.json](src/data/socials.json)。空白 `url` 在建置時略過。六個 SVG 使用 [Pixelarticons 2.4.2](https://github.com/halfmage/pixelarticons/releases/tag/v2.4.2) 的 `users`、`camera`、`code`、`headphone`、`phone`、`mail`，部署產物附 [MIT 授權和著作權通知](public/pao-assets/pixelarticons-license.txt)。
-- 配色、字體與版面見 [home.css](src/assets/styles/home.css)。[入口程式](src/main.js) 依頁面可見狀態延後載入 [Three.js 場景](src/home/paper-box-scene.js)。畫布載入前、WebGL 不可用或系統啟用減少動態時，顯示 [HTML 內的靜態紙盒怪](public/index.html)。[現有 OG 圖](public/pao-assets/og-pao.png) 是首版輸出的 1200×630 PNG。
+- 配色、字體與版面見 [home.css](src/assets/styles/home.css)。[插畫、字體與分享圖](public/pao-assets/tata/) 使用 0–4 對應原照編號。首幕載入 4，其他插畫按需載入。保留 OFL.txt。原始 JPG 不納入 Git 與 dist。
 
 ## 怎麼發布與確認成功
 

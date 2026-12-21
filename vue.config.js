@@ -6,6 +6,10 @@ module.exports = {
   productionSourceMap: false, // 在生產環境禁用 source map
 
   chainWebpack(config) {
+    config.plugin("copy").tap((args) => {
+      args[0].patterns[0].globOptions.ignore.push("**/TATA_*.jpg");
+      return args;
+    });
     config.plugin("html").tap(([options]) => {
       const defaultParameters = options.templateParameters;
       options.templateParameters = (...args) => ({
@@ -21,7 +25,8 @@ module.exports = {
     hot: true, // 啟用熱重載
     liveReload: true, // 啟用即時重載
     historyApiFallback: true, // 處理 history 模式的路由
-    host: "0.0.0.0", // 允許外部 IP 訪問
+    host: "127.0.0.1",
+    static: false,
     client: {
       overlay: true, // 顯示錯誤覆蓋層
       logging: "warn", // 減少日誌輸出
