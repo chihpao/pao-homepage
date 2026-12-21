@@ -4,7 +4,7 @@
 
 ## 之後怎麼改首頁
 
-1. 從 [首頁程式碼的 main 分支](https://github.com/chihpao/pao-linktree/tree/main) 開始。在 GitHub 上可以打開檔案、按鉛筆編輯，先存到新分支再開 Pull Request。需要同時改多個檔案或先看畫面時，可以在本機從 `main` 開分支，依下方的本機操作開預覽。
+1. 從 [首頁程式碼的 main 分支](https://github.com/chihpao/pao-homepage/tree/main) 開始。在 GitHub 上可以打開檔案、按鉛筆編輯，先存到新分支再開 Pull Request。需要同時改多個檔案或先看畫面時，可以在本機從 `main` 開分支，依下方的本機操作開預覽。
 2. 要改名字、自介、作品集按鈕的文字或連結，就改 [public/index.html](public/index.html)。要改社群或聯絡方式，就改 [src/data/socials.json](src/data/socials.json)。要改配色、字體、跑馬燈速度或手機版，就改 [home.css](src/assets/styles/home.css)。要改紙盒怪的造型或動作，就改 [paper-box-scene.js](src/home/paper-box-scene.js)。
 3. 確認改動後，把 Pull Request 合併到 `main`。如果直接推送到 `main`，也會開始發布。首頁改動時，順手更新這份 README 或相關說明，讓下次找得到入口。
 
@@ -34,15 +34,15 @@ pnpm.cmd run build
 ## 怎麼發布與確認成功
 
 1. **把改動合併到 `main`。** GitHub Actions 會先檢查程式、跑測試，再產出網站成品。全部通過，才把 `dist/` 上傳到 Cloudflare Pages 的 `chihpao-home` 正式環境。
-2. **到 [GitHub Actions](https://github.com/chihpao/pao-linktree/actions/workflows/publish-home.yml) 看最新一筆。** 找到這次提交，點進 **Publish Pao homepage**。看到整筆綠勾，且 **Publish to chihpao-home** 和 **Verify the public homepage** 都成功，代表已上傳且公開網址已提供新版。
+2. **到 [GitHub Actions](https://github.com/chihpao/pao-homepage/actions/workflows/publish-home.yml) 看最新一筆。** 找到這次提交，點進 **Publish Pao homepage**。看到整筆綠勾，且 **Publish to chihpao-home** 和 **Verify the public homepage** 都成功，代表已上傳且公開網址已提供新版。
 3. **打開 [正式首頁](https://www.chihpao.com/) 看這次改的地方。** 確認新文字或連結有出現，並點一次作品集入口。想查 Cloudflare 的上傳紀錄，可到 **Workers 和 Pages → chihpao-home → 部署 → Production**，看最新一筆。 [Cloudflare 管理頁](https://dash.cloudflare.com/)
 4. **看到紅叉時，先點開失敗的步驟。** 建置或測試失敗時，修正後再合併到 `main`。上傳失敗時，看該步驟的錯誤。若上傳成功、公開驗證失敗，先核對正式首頁實際顯示哪一版，再決定是否重跑。需要退回上一版時，在 `main` 反轉對應的提交，讓同一套流程發布回退版。
 
-目前發布方式是 GitHub 建置後直接上傳成品，Cloudflare Pages 接收檔案。工作流程見 [publish-home.yml](.github/workflows/publish-home.yml)。GitHub repo 已設定 `PAO_PAGES_API_TOKEN` 和 `PAO_CLOUDFLARE_ACCOUNT_ID`。平常改首頁沿用這兩筆 **Actions Secrets**。 [GitHub Secrets 設定](https://github.com/chihpao/pao-linktree/settings/secrets/actions)
+目前發布方式是 GitHub 建置後直接上傳成品，Cloudflare Pages 接收檔案。工作流程見 [publish-home.yml](.github/workflows/publish-home.yml)。GitHub repo 已設定 `PAO_PAGES_API_TOKEN` 和 `PAO_CLOUDFLARE_ACCOUNT_ID`。平常改首頁沿用這兩筆 **Actions Secrets**。 [GitHub Secrets 設定](https://github.com/chihpao/pao-homepage/settings/secrets/actions)
 
 ## 2026-12-22 Taste Skill 首頁動效候選
 
-本輪分支 `design/taste-motion-20261222` 以正式首頁 `6ca37da` 為基底，2026-12-22 本人已確認正式發布。保留阿保／Pao、深炭色與橘色紙箱怪、作品集主按鈕及六個社群連結。發布進度與結果依 [GitHub Actions](https://github.com/chihpao/pao-linktree/actions/workflows/publish-home.yml) 紀錄。
+本輪分支 `design/taste-motion-20261222` 以正式首頁 `6ca37da` 為基底，2026-12-22 本人已確認正式發布。保留阿保／Pao、深炭色與橘色紙箱怪、作品集主按鈕及六個社群連結。發布進度與結果依 [GitHub Actions](https://github.com/chihpao/pao-homepage/actions/workflows/publish-home.yml) 紀錄。
 
 - [場景](src/home/paper-box-scene.js)：滑鼠追視、直接拖曳紙箱怪旋轉、點擊或鍵盤招呼時跳起微笑與揮手。作品集按鈕聚焦／懸停時表情連動。手機載入場景即監聽傾斜資料，無網站開關。
 - [樣式](src/assets/styles/home.css)：暖光背景、浮動投影、依序進場、作品集按鈕按壓和社群圖示回饋；保留減少動態、無 WebGL 及無 JavaScript 靜態入口。
@@ -66,13 +66,13 @@ pnpm.cmd run build
 
 - 首頁移除播放／暫停控制、作品集按鈕的右箭頭與場景角標。阿保和 Pao 共用字級，作品集跑馬燈等速銜接。紙盒怪在待機時約 9 秒一輪，背面有封箱膠帶和橘色貼紙。
 - 桌機左右移動滑鼠可轉一圈，上下移動會微微抬頭或低頭。手機左右傾斜可連續轉圈，前後傾斜會抬頭或低頭。把手機拿回一開始的角度，紙盒就停在目前朝向並繼續待機動作。手機走裝置方向感測 `DeviceOrientationEvent`。如果瀏覽器顯示「啟用傾斜控制」，點一下並允許即可。有些瀏覽器會直接啟用。缺少感測資料或拒絕授權時，紙盒怪繼續自動演出。
-- 正式發布提交 `3cd4c0e`，在 [GitHub Actions 本次發布](https://github.com/chihpao/pao-linktree/actions/runs/48296806766) 完成建置、測試、Cloudflare Pages 上傳及公開驗證。主網域與 Pages 網址均提供新版資產。在正式網址以無視窗 Edge 模擬桌機滑鼠與手機直向、橫向傾斜，驗證可完整轉圈、前後抬頭低頭、允許和拒絕權限。手機實機尚未測試。
+- 正式發布提交 `3cd4c0e`，在 [GitHub Actions 本次發布](https://github.com/chihpao/pao-homepage/actions/runs/48296806766) 完成建置、測試、Cloudflare Pages 上傳及公開驗證。主網域與 Pages 網址均提供新版資產。在正式網址以無視窗 Edge 模擬桌機滑鼠與手機直向、橫向傾斜，驗證可完整轉圈、前後抬頭低頭、允許和拒絕權限。手機實機尚未測試。
 
 ### 首次正式發布
 
 - 首頁改成單屏的「阿保 / Pao」，「↑↑看看我的作品集↑↑」直接開 `/portfolio`。折面與跑馬燈共用暫停控制。已測空網址略過、停用 JavaScript、減少動態、Three.js 分包延遲或失敗、WebGL 不可用、WebGL context lost、隱藏／離開視口、手動暫停、旋轉與頁面卸載。
 - 改版前已核對正式首頁與 `chihpao-home.pages.dev` 的資產一致，當時的首頁來源可重現至 `9cc1583`。已由 Cloudflare Production 與建置設定截圖確認，該 Pages 專案採 Direct Upload。
-- 正式站 `/portfolio/` 與 `/portfolio/en/` 實測 HTTP 200 且保留 `noindex, nofollow`。FlowNest、Dinner Picker 與 Stupid Cat 代表路徑實測 HTTP 200。[首次正式發布](https://github.com/chihpao/pao-linktree/actions/runs/48259548170) 在第二次執行成功，發布的是 `ee8c93d`。正式網址以無視窗 Edge 在 390×844 與 1280×800 重驗，折面背景載入、六個社群入口顯示，作品集按鈕指到 `/portfolio`。
+- 正式站 `/portfolio/` 與 `/portfolio/en/` 實測 HTTP 200 且保留 `noindex, nofollow`。FlowNest、Dinner Picker 與 Stupid Cat 代表路徑實測 HTTP 200。[首次正式發布](https://github.com/chihpao/pao-homepage/actions/runs/48259548170) 在第二次執行成功，發布的是 `ee8c93d`。正式網址以無視窗 Edge 在 390×844 與 1280×800 重驗，折面背景載入、六個社群入口顯示，作品集按鈕指到 `/portfolio`。
 
 ### 這台電腦的驗證環境
 
