@@ -9,6 +9,7 @@
 - **無接縫分層角色骨架**（[tata.js](src/home/tata.js)、[physics.js](src/home/physics.js)）：透過邊緣去背與顏色反混合將 TATA 拆為 6 張透明 WebP 圖層（`body`、`tail`、`paw`、`head`、`ear-l`、`ear-r`），搭配二階彈簧慣性、錨定胸腔呼吸、10 點樣條曲線尾巴擺動、2.5D 頭部視差、瞳孔追視與縮放、柔順眨眼與「慢眨眼飛吻」、自主生活狀態機（主動提醒、打瞌睡、午睡、醒來伸懶腰），以及完整部位觸摸反應（鼻尖點點、耳朵抖動、下巴呼嚕＋踏踏、摸頭蹭蹭、握手、甩尾、摸背）。
 - **日夜光影與窗邊互動**（[atmosphere.js](src/home/atmosphere.js)）：依訪客當地時間切換清晨／午後／黃昏／夜晚（夜晚含星空、彎月、螢火蟲與暖黃室內燈光）；可互動物件與背景像素鎖定（點天空換光線、撥窗簾微風與花瓣、點茶杯冒熱氣、點書堆直達作品集、點黃金葛驚起小飛蛾），另附前景竹製羽毛 **逗貓棒** 與低調呼嚕／鳥鳴／瓷杯／銅鈴合成音效（[sound.js](src/home/sound.js)，預設靜音）。
 - **訪客熟悉度與鍵盤彩蛋**（[main.js](src/main.js)、[commands.js](src/home/commands.js)）：保留離線意圖解析與未來 Gemini 代理擴充接口（無文字輸入框、無金鑰）；本機 `localStorage` 記錄來訪與親密度；支援快捷鍵（`1`–`4`、`D`、`M`、方向鍵、`Esc`）與鍵盤盲打 `tata` 彩蛋；移除舊 `0–4.webp` 並將紙箱怪 favicon 全面更換為手繪 TATA 圖示（[pao.svg](public/pao-assets/pao.svg)）。
+- **正式發布紀錄**：已於 2026-12-22 合併至 `main`（合併提交 `70318d8`，設計分支 `design/tata-home-20261222` 提交 `9d943c1`），透過 [GitHub Actions 50885241455](https://github.com/chihpao/pao-homepage/actions/runs/50885241455) 部署至 Cloudflare Pages `6ebf907a`（`https://6ebf907a.chihpao-home.pages.dev`）。正式站 `chihpao.com`、`www.chihpao.com`、`chihpao-home.pages.dev` 皆 HTTP 200 且載入 `app.f02d997c.js`；Playwright 正式站桌機／手機模擬驗證通過。回滾基準：`e210fe4`（前版正式內容 `fd5168b`、部署 `1d9372b0`）。
 - **本機驗證**：`pnpm run lint --no-fix` 0 錯誤、4 組測試套件 9/9 通過、`pnpm run build` 成功（`dist/` 已排除 `TATA_*.jpg` 與 `0–4.webp`）；Playwright 涵蓋 9 種視窗尺寸、動畫中段接縫、手機觸控模擬、鍵盤操作、音效開關與減少動態模式皆通過。
 
 ## 之後怎麼改首頁
