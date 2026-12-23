@@ -43,7 +43,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 18px;
+  padding: max(24px, env(safe-area-inset-top))
+    max(18px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(18px, env(safe-area-inset-left));
 }
 
 .card {
@@ -241,14 +244,116 @@ body {
   image-rendering: pixelated;
 }
 
-@media (max-width: 380px) {
+@media (max-width: 520px) {
+  .stage {
+    padding: max(20px, env(safe-area-inset-top)) 16px
+      max(20px, env(safe-area-inset-bottom));
+  }
+
   .card {
-    padding: 18px;
+    max-width: 400px;
+    padding: 24px 20px;
+    gap: 20px;
+  }
+
+  .card-top {
+    gap: 16px;
+  }
+
+  .avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .name {
+    font-size: 1.6rem;
+  }
+
+  .bio {
+    font-size: 1.05rem;
   }
 
   .card-bottom {
     grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 18px;
+  }
+
+  .portfolio-slot {
+    width: 100%;
+    gap: 9px;
+  }
+
+  .portfolio-badge {
+    width: 100%;
+    max-width: 280px;
+    height: 68px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .badge-text strong {
+    font-size: 1.08rem;
+  }
+
+  .badge-text small {
+    font-size: 0.8rem;
+  }
+
+  .marquee {
+    width: 100%;
+    max-width: 280px;
+    font-size: 0.92rem;
+  }
+
+  .social-icons {
+    grid-template-columns: repeat(3, 52px);
+    gap: 14px;
+  }
+
+  .social-icons a {
+    width: 52px;
+    height: 52px;
+  }
+
+  .social-icons img {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 20px 16px;
     gap: 16px;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  .name {
+    font-size: 1.4rem;
+  }
+
+  .bio {
+    font-size: 0.96rem;
+  }
+
+  .social-icons {
+    grid-template-columns: repeat(3, 48px);
+    gap: 12px;
+  }
+
+  .social-icons a {
+    width: 48px;
+    height: 48px;
+  }
+
+  .social-icons img {
+    width: 44px;
+    height: 44px;
   }
 }
 
