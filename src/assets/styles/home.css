@@ -51,30 +51,30 @@ body {
 
 .card {
   width: 100%;
-  max-width: 440px;
-  padding: 22px;
+  max-width: 600px;
+  padding: 32px 34px;
   background: var(--card-bg);
-  border: 2px solid var(--border);
+  border: 3px solid var(--border);
   border-radius: 0;
-  box-shadow: 4px 4px 0 var(--border);
+  box-shadow: 6px 6px 0 var(--border);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 22px;
 }
 
 .card-top {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 22px;
 }
 
 .avatar {
-  width: 64px;
-  height: 64px;
+  width: 96px;
+  height: 96px;
   flex-shrink: 0;
   display: block;
   object-fit: cover;
-  border: 2px solid var(--border);
+  border: 3px solid var(--border);
   background: #d8f3dc;
   image-rendering: pixelated;
 }
@@ -83,12 +83,12 @@ body {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .name {
   margin: 0;
-  font-size: 1.45rem;
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.05em;
@@ -97,17 +97,17 @@ body {
 
 .bio {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 1.2rem;
   line-height: 1.6;
   color: var(--muted);
 }
 
 .card-bottom {
   border-top: 1px solid var(--sep);
-  padding-top: 14px;
+  padding-top: 22px;
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 14px;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 24px;
   align-items: center;
   justify-content: center;
 }
@@ -117,21 +117,21 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 10px;
 }
 
 .portfolio-badge {
-  width: 176px;
-  height: 62px;
-  padding: 0 11px;
+  width: 248px;
+  height: 86px;
+  padding: 0 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 14px;
   background: var(--badge-bg);
   color: var(--badge-text);
-  border: 2px solid var(--badge-border);
-  box-shadow: 3px 3px 0 var(--badge-shadow);
+  border: 3px solid var(--badge-border);
+  box-shadow: 4px 4px 0 var(--badge-shadow);
   text-decoration: none;
   transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
 }
@@ -139,7 +139,7 @@ body {
 .portfolio-badge:hover,
 .portfolio-badge:focus-visible {
   transform: translateY(-4px);
-  box-shadow: 3px 7px 0 var(--badge-shadow);
+  box-shadow: 4px 8px 0 var(--badge-shadow);
 }
 
 .portfolio-badge:focus-visible {
@@ -148,8 +148,8 @@ body {
 }
 
 .badge-icon {
-  width: 32px;
-  height: 32px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   display: block;
   image-rendering: pixelated;
@@ -163,24 +163,24 @@ body {
 }
 
 .badge-text strong {
-  font-size: 0.94rem;
+  font-size: 1.28rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
 
 .badge-text small {
-  font-size: 0.72rem;
+  font-size: 0.92rem;
   letter-spacing: 0.1em;
   color: var(--badge-sub);
   white-space: nowrap;
 }
 
 .marquee {
-  width: 176px;
+  width: 248px;
   overflow: hidden;
   white-space: nowrap;
-  font-size: 0.84rem;
+  font-size: 1.05rem;
   line-height: 1.35;
   color: var(--muted);
 }
@@ -209,15 +209,15 @@ body {
 
 .social-icons {
   display: grid;
-  grid-template-columns: repeat(3, 32px);
-  gap: 6px;
+  grid-template-columns: repeat(3, 48px);
+  gap: 10px;
   align-items: center;
   justify-content: center;
 }
 
 .social-icons a {
-  width: 32px;
-  height: 32px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -237,14 +237,14 @@ body {
 }
 
 .social-icons img {
-  width: 30px;
-  height: 30px;
+  width: 48px;
+  height: 48px;
   display: block;
   object-fit: contain;
   image-rendering: pixelated;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 580px) {
   .stage {
     padding: max(20px, env(safe-area-inset-top)) 16px
       max(20px, env(safe-area-inset-bottom));
@@ -254,6 +254,8 @@ body {
     max-width: 400px;
     padding: 24px 20px;
     gap: 20px;
+    border-width: 2px;
+    box-shadow: 4px 4px 0 var(--border);
   }
 
   .card-top {
@@ -263,6 +265,7 @@ body {
   .avatar {
     width: 80px;
     height: 80px;
+    border-width: 2px;
   }
 
   .name {
@@ -290,6 +293,18 @@ body {
     height: 68px;
     padding: 0 16px;
     gap: 12px;
+    border-width: 2px;
+    box-shadow: 3px 3px 0 var(--badge-shadow);
+  }
+
+  .portfolio-badge:hover,
+  .portfolio-badge:focus-visible {
+    box-shadow: 3px 7px 0 var(--badge-shadow);
+  }
+
+  .badge-icon {
+    width: 32px;
+    height: 32px;
   }
 
   .badge-text strong {
@@ -368,6 +383,6 @@ body {
   .social-icons a:hover,
   .social-icons a:focus-visible {
     transform: none;
-    box-shadow: 3px 3px 0 var(--badge-shadow);
+    box-shadow: 4px 4px 0 var(--badge-shadow);
   }
 }
