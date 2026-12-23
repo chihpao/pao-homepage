@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>阿保 / Pao</title>
     <meta name="description" content="阿保 / Pao。認真做事，認真怪。個人名片與作品集入口。" />
-    <meta name="theme-color" content="#f4f3ef" />
+    <meta name="theme-color" content="#0f1a16" />
     <link rel="canonical" href="https://chihpao.com/" />
     <meta property="og:title" content="阿保 / Pao" />
     <meta property="og:description" content="認真做事，認真怪。" />
@@ -15,11 +15,11 @@
     <meta property="og:url" content="https://chihpao.com/" />
     <meta property="og:image" content="https://chihpao.com/pao-assets/pao-pixel-avatar.png" />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" href="/pao-assets/favicon-16x16.png?v=4" sizes="16x16" type="image/png" />
-    <link rel="icon" href="/pao-assets/favicon-32x32.png?v=4" sizes="32x32" type="image/png" />
-    <link rel="icon" href="/pao-assets/pao.svg?v=4" sizes="any" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/pao-assets/apple-touch-icon.png?v=4" />
-    <link rel="manifest" href="/pao-assets/site.webmanifest?v=4" />
+    <link rel="icon" href="/pao-assets/favicon-16x16.png?v=5" sizes="16x16" type="image/png" />
+    <link rel="icon" href="/pao-assets/favicon-32x32.png?v=5" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/pao-assets/pao.svg?v=5" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/pao-assets/apple-touch-icon.png?v=5" />
+    <link rel="manifest" href="/pao-assets/site.webmanifest?v=5" />
     <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
     <link rel="stylesheet" href="https://font.emtech.cc/css/Cubic11" />
   </head>
@@ -29,10 +29,10 @@
         <header class="card-top">
           <img
             class="avatar"
-            src="/pao-assets/pao-pixel-avatar.png"
+            src="/pao-assets/pao-pixel-avatar.png?v=2"
             width="64"
             height="64"
-            alt="阿保 / Pao 的像素風大頭貼"
+            alt="阿保 / Pao 的 16x16 復古像素風大頭貼"
             decoding="async"
             fetchpriority="high"
           />
@@ -57,18 +57,28 @@
                 aria-hidden="true"
                 shape-rendering="crispEdges"
               >
-                <path fill="#f59e0b" d="M2 4h5v1h7v8H2z" />
-                <path fill="#fde68a" d="M2 5h12v1H2z" />
-                <path fill="#18181b" d="M2 3h5v1H2zm5 1h7v1H7zM1 4h1v9H1zm13 1h1v8h-1zM2 13h12v1H2z" />
-                <rect x="4" y="8" width="8" height="1" fill="#ffffff" />
-                <rect x="4" y="10" width="5" height="1" fill="#ffffff" />
+                <!-- Steam wisps -->
+                <path fill="#52796f" d="M5 1h1v1H5zm4 0h1v1H9zM4 2h1v1H4zm4 0h1v1H8zM5 3h1v1H5zm4 0h1v1H9z" />
+                <!-- Cup outline -->
+                <path fill="#14261e" d="M2 5h10v1H2zm0 1h1v7H2zm9 0h1v7h-1zM3 13h8v1H3zm9-6h2v1h-2zm2 1h1v3h-1zm-2 3h2v1h-2zM2 14h10v1H2z" />
+                <!-- Coffee fill + ice highlight -->
+                <rect x="3" y="6" width="8" height="7" fill="#5c3a21" />
+                <path fill="#8b5a2b" d="M3 6h8v2H3z" />
+                <rect x="4" y="7" width="2" height="2" fill="#e0f2fe" />
+                <rect x="7" y="8" width="2" height="2" fill="#bae6fd" />
+                <rect x="4" y="11" width="6" height="1" fill="#3f2514" />
               </svg>
               <span class="badge-text">
-                <strong>阿保ㄉ作品集</strong>
-                <small>PORTFOLIO ↗</small>
+                <strong>阿保的作品集</strong>
+                <small>PORTFOLIO</small>
               </span>
             </a>
-            <p class="portfolio-caption">↑ 專案與作品入口</p>
+            <div class="marquee" aria-label="作品集入口，歡迎點進來逛逛">
+              <div class="marquee-track">
+                <span>↑↑作品集入口，歡迎點進來逛逛↑↑&nbsp;&nbsp;&nbsp;</span>
+                <span aria-hidden="true">↑↑作品集入口，歡迎點進來逛逛↑↑&nbsp;&nbsp;&nbsp;</span>
+              </div>
+            </div>
           </div>
 
           <% if (socials.length) { %>
